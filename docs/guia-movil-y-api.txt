@@ -1,0 +1,156 @@
+═══════════════════════════════════════════════════════════════════
+NeuroCalma 5.6 — Guía: apps Android / iOS y API propia (gratis)
+═══════════════════════════════════════════════════════════════════
+
+Orden recomendado:  (A) publicar la API  →  (B) web  →  (C) Android  →  (D) iOS
+Todo se hace en la carpeta del proyecto (C:\Users\cesar\Desktop\neurocalma-firebase),
+desde la terminal de VS Code (PowerShell).
+
+Antes de nada, una sola vez:
+    npm install
+
+───────────────────────────────────────────────────────────────────
+(A) API PROPIA EN CLOUDFLARE WORKERS (gratis, sin tarjeta)
+───────────────────────────────────────────────────────────────────
+Qué hace:
+  • /v1/conversar → «respuesta mejorada»: el motor local manda su borrador y estrategias, y OpenAI lo mejora
+                    (respaldo: Workers AI de Cloudflare; si los dos fallan, la app usa la respuesta local).
+  • /v1/analizar  → calcula los patrones de los registros y escribe un resumen con IA.
+  • Solo la pueden usar cuentas de NeuroCalma (verifica el inicio de sesión de Firebase).
+  • No guarda textos. Crisis y peligro se revisan antes y después de la IA.
+  • Plan gratuito: 100,000 peticiones al día y una cuota diaria de IA incluida
+    (alcanza para cientos de respuestas al día). Si se acaba, la app usa su motor local.
+
+Pasos:
+  1. Crea una cuenta gratis en https://dash.cloudflare.com/sign-up (solo correo).
+  2. En la terminal:
+         cd api
+         npm install
+         npx wrangler login          ← se abre el navegador; acepta (NO hace falta crear tokens)
+         npx wrangler deploy
+     Al final aparece una dirección como:
+         https://neurocalma-api.TU-SUBDOMINIO.workers.dev
+     (La primera vez Cloudflare te pide elegir un subdominio workers.dev: pon el que quieras.)
+  3. Prueba que funciona abriendo en el navegador:
+         https://neurocalma-api.TU-SUBDOMINIO.workers.dev/v1/salud
+     Debe decir  {"ok":true, ... ,"ia":true}
+  4. Copia la dirección (sin /v1/salud) en  public/js/firebase-config.js :
+         export const apiConfig = { url: "https://neurocalma-api.TU-SUBDOMINIO.workers.dev", ... }
+  5. Llave de OpenAI para la «respuesta mejorada» (v5.6). Es un SECRETO: nunca va en el código ni en firebase-config.js.
+         npx wrangler secret put OPENAI_API_KEY      ← pega la llave cuando la pida y presiona Enter
+     Para probar en tu PC con  npx wrangler dev , la llave va en  api/.dev.vars  (ya está en .gitignore):
+         OPENAI_API_KEY=sk-...
+     Comprueba en /v1/salud que diga  "proveedores":{"openai":true,"cloudflare":true}
+     Si cambias la llave:  npx wrangler secret put OPENAI_API_KEY  otra vez (reemplaza la anterior; no hace falta deploy).
+     Para quitarla:        npx wrangler secret delete OPENAI_API_KEY  (la app sigue con Workers AI y el motor local).
+  6. Regresa a la carpeta principal:   cd ..
+
+Modelo de OpenAI (opcional): en api/wrangler.toml, variable OPENAI_MODELO (predeterminado gpt-5.4-mini).
+  OPENAI_RAZONAMIENTO = low (más rápido) / medium (piensa más, tarda más). OPENAI_TIEMPO_MS = tiempo máximo antes de usar el respaldo.
+  Revisa el gasto en platform.openai.com → Usage, y pon un límite mensual en Billing → Limits.
+
+Cambiar el modelo de IA (opcional): en api/wrangler.toml, variable MODELO.
+  • @cf/meta/llama-3.1-8b-instruct   (predeterminado, rápido y económico en cuota)
+  • @cf/meta/llama-3.3-70b-instruct-fp8-fast   (mejor redacción, gasta más cuota)
+  Después:  npx wrangler deploy  (dentro de api/)
+
+CLOUDFLARE: SEGURIDAD DE LA CUENTA
+  • Con  npx wrangler login  basta. No crees tokens de API «por si acaso».
+  • Si alguna vez necesitas un token (p. ej. para publicar desde GitHub Actions):
+      dash.cloudflare.com → Mi perfil → API Tokens → Create Token → plantilla «Edit Cloudflare Workers»
+      Nombre: neurocalma-api-deploy · Recursos: solo tu cuenta · Zonas: ninguna · Caducidad: 90 días.
+      Úsalo solo como variable:  $env:CLOUDFLARE_API_TOKEN = "..."   (nunca en el código ni en chats).
+  • Si creaste un token con muchos permisos o sin caducidad, bórralo (Roll / Delete).
+  • Activa la verificación en dos pasos de tu cuenta de Cloudflare (Mi perfil → Autenticación).
+  • El subdominio .workers.dev puede tardar unos minutos en funcionar la primera vez.
+
+Si algún día usas otro dominio para la web, agrégalo en ORIGENES (api/wrangler.toml).
+
+Ver uso y errores: dash.cloudflare.com → Workers & Pages → neurocalma-api → Metrics / Logs.
+Apagar la IA para todos: deja  url: ""  en firebase-config.js y vuelve a publicar la web.
+Cada persona también puede apagarla en la barra lateral («IA en línea»).
+
+───────────────────────────────────────────────────────────────────
+(B) WEB
+───────────────────────────────────────────────────────────────────
+    firebase deploy --only hosting
+(Las reglas no cambiaron en la 5.5.)
+
+───────────────────────────────────────────────────────────────────
+(C) ANDROID (con Android Studio en tu PC)
+───────────────────────────────────────────────────────────────────
+Una sola vez:
+  1. Firebase → ⚙ Configuración del proyecto → Tus apps → «Agregar app» → Android
+       Nombre del paquete:  com.neurocalma.app
+  2. Huella SHA-1 (para que funcione «Continuar con Google»). En PowerShell:
+       keytool -list -v -alias androiddebugkey -keystore "$env:USERPROFILE\.android\debug.keystore" -storepass android -keypass android
+     Copia la línea SHA1 y pégala en Firebase (misma pantalla de la app Android → «Agregar huella»).
+     (Si keytool no se reconoce, usa el de Android Studio:
+       & "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -list -v ... )
+  3. Descarga  google-services.json  y guárdalo en  nativo\android\google-services.json
+  4. En la terminal:
+       npx cap add android
+       npm run iconos
+       npm run android          ← prepara todo y abre Android Studio
+
+Probar en tu celular:
+  5. En el celular: Ajustes → Acerca del teléfono → toca 7 veces «Número de compilación»
+     → Opciones de desarrollador → «Depuración USB» activada. Conéctalo por USB.
+  6. En Android Studio, arriba elige tu celular y presiona ▶ (Run).
+
+APK para compartir con el equipo / usuarios de prueba:
+  7. Android Studio → Build → Build App Bundle(s) / APK(s) → Build APK(s)
+     El archivo queda en  android\app\build\outputs\apk\debug\app-debug.apk
+     Mándalo por WhatsApp o Drive; en el celular hay que permitir «instalar apps desconocidas».
+
+Cada vez que cambies algo de la app:
+       npm run sync             y vuelve a presionar ▶ en Android Studio
+  (npm run sync arma www/ con Firebase incluido; no uses  npx cap sync  solo, porque copiaría
+   una www/ vieja.)
+
+Google Play (cuando quieras publicar): Build → Generate Signed App Bundle (.aab) con tu propia
+llave (guárdala bien), agrega su SHA-1 también en Firebase, y súbelo a Play Console ($25 USD una vez).
+
+───────────────────────────────────────────────────────────────────
+(D) iOS (sin Mac, con Codemagic)
+───────────────────────────────────────────────────────────────────
+Requisitos: cuenta de Apple Developer ($99 USD/año) y un iPhone para TestFlight.
+  1. Firebase → Agregar app → iOS → ID del paquete  com.neurocalma.app
+     Descarga  GoogleService-Info.plist  y guárdalo en  nativo\ios\GoogleService-Info.plist
+  2. App Store Connect → Apps → «+» → Nueva app (com.neurocalma.app).
+  3. Sube el proyecto a un repositorio privado de GitHub.
+  4. https://codemagic.io → entra con GitHub → agrega el repositorio.
+     Teams → Integrations → App Store Connect → crea la clave API con el nombre  NeuroCalma ASC
+  5. En codemagic.yaml cambia APP_STORE_APPLE_ID por el Apple ID numérico de tu app.
+  6. Start new build → ios-testflight. Al terminar, la app aparece en TestFlight
+     y puedes invitar a tus usuarios de prueba por correo.
+(500 minutos gratis al mes; cada compilación tarda unos 15–25 minutos.)
+
+───────────────────────────────────────────────────────────────────
+QUÉ HACE LA APP EN EL CELULAR (5.4 y 5.5)
+───────────────────────────────────────────────────────────────────
+  • Botón «atrás» de Android: cierra lo que esté abierto, regresa de «Mi espacio» al chat y,
+    en el chat, manda la app al fondo en lugar de cerrarla.
+  • Aviso «Sin conexión»: el asistente sigue funcionando sin internet y lo que escribas se
+    guarda cuando vuelve la señal (Firestore con caché local).
+  • «Mi espacio» y el panel respetan el notch y la barra de gestos (áreas seguras).
+  • Enlaces externos (correo, teléfono, sitios) se abren fuera de la app.
+
+  • (5.5) Funciona sin internet desde el primer arranque (Firebase va dentro de la app).
+  • (5.5) Calma rápida con vibración en cada fase de la respiración.
+  • (5.5) Recordatorio diario: Mi espacio → Perfil sensorial → Recordatorio diario.
+          Android 13+ pide permiso de notificaciones la primera vez.
+  • (5.5) Exportar CSV y Compartir resumen abren el menú «Compartir» del celular.
+  • (5.5) Atajos: mantén presionado el ícono → Calma rápida / Registrar / Mis patrones.
+
+Cómo probar todo en el celular (lista para el equipo):
+  [ ] Abrir sin internet (modo avión) → el chat responde y aparece «Sin conexión».
+  [ ] Calma rápida → respirar 1 min → vibra en cada fase → guardar → aparece en Mis registros.
+  [ ] Recordatorio a 2 minutos de la hora actual → llega la notificación → al tocarla abre Registrar.
+  [ ] Exportar CSV → mandarlo por WhatsApp → abrirlo en Excel (acentos bien).
+  [ ] Mantener presionado el ícono → los 3 atajos funcionan.
+  [ ] Botón atrás: en Calma detiene la técnica; en el chat manda la app al fondo.
+  [ ] Baja estimulación activada → sin animaciones ni vibración.
+
+Limitación conocida: sin internet no se puede iniciar sesión por primera vez (sí se puede usar
+todo lo demás si ya habías entrado antes).

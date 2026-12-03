@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eliminar cuenta — NeuroCalma</title>
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<meta name="theme-color" content="#012059">
+<style>
+:root{--pri-d:#012059;--text:#2d3436;--muted:#636e72;--bg:#f0f4ff;--card:#fff;--line:#e0e0e0}
+@media (prefers-color-scheme:dark){:root{--pri-d:#9ec5ff;--text:#e8eef9;--muted:#a9b4c6;--bg:#0b1020;--card:#141b2d;--line:#2a3550}}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{background:#012059;color:#fff;padding:16px 20px}
+header a{color:#fff;text-decoration:none;font-weight:600}
+main{max-width:520px;margin:24px auto;padding:28px;background:var(--card);border-radius:18px}
+h1{color:var(--pri-d);font-size:1.4rem;margin-top:0}
+label{display:block;font-weight:600;margin:16px 0 6px}
+input[type=email],input[type=password]{width:100%;padding:12px 16px;border:2px solid var(--line);border-radius:10px;font-size:1rem;background:var(--card);color:var(--text)}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-weight:400}
+button.secundario{background:#fff;color:#1F1F1F;border:1px solid #747775}
+button{width:100%;margin-top:22px;padding:13px;border:0;border-radius:10px;background:#c92a2a;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.muted{color:var(--muted);font-size:.9rem}
+#estado{margin-top:16px;font-weight:600}
+@media (max-width:600px){main{margin:0;border-radius:0}}
+</style>
+</head>
+<body>
+<header><a href="index.html" style="display:inline-block;padding:8px 0;min-height:24px">← Volver a NeuroCalma</a></header>
+<main>
+  <h1>Eliminar mi cuenta</h1>
+  <p>Se borrarán <strong>de forma permanente</strong> tu perfil, tu perfil sensorial, tus registros de situaciones, todas tus conversaciones, tus mensajes y la memoria del asistente.
+     Esta acción no se puede deshacer.</p>
+  <p class="muted">Las valoraciones ya sumadas al promedio anónimo del asistente no se pueden separar de él,
+     porque no identifican a nadie.</p>
+
+  <div id="bloqueSinSesion" hidden>
+    <p>Primero confirma qué cuenta quieres eliminar.</p>
+    <button type="button" id="btnGoogle" class="secundario">Continuar con Google</button>
+    <p class="muted" style="text-align:center;margin:14px 0 0">o con tu correo y contraseña:</p>
+  </div>
+
+  <form id="form" novalidate>
+    <div id="bloqueCorreo">
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" autocomplete="email">
+    </div>
+    <div id="bloquePassword">
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" autocomplete="current-password">
+    </div>
+    <p id="explicaProveedor" class="muted" hidden></p>
+    <label class="check"><input type="checkbox" id="confirmo">
+      Entiendo que mi cuenta y mis datos se eliminarán para siempre.</label>
+    <button type="submit" id="boton">Eliminar mi cuenta</button>
+  </form>
+  <div id="estado" role="status" aria-live="polite"></div>
+  <p class="muted">¿Problemas? Escríbenos a <a href="mailto:cesarperezepgm@gmail.com">cesarperezepgm@gmail.com</a>.</p>
+</main>
+
+<script type="module">
+import NC from './js/neurocalma-firebase.js';
+import { validarEmail, validarPasswordActual } from './js/validacion.js';
+const $ = id => document.getElementById(id);
+let sesion = null;
+let terminado = false;
+
+function pintar() {
+  if (terminado) return;
+  const metodo = sesion ? NC.metodoDeAcceso() : 'password';
+  $('bloqueSinSesion').hidden = !!sesion;
+  $('bloqueCorreo').hidden = !!sesion;
+  $('bloquePassword').hidden = metodo !== 'password';
+  const nombres = { 'google.com': 'Google', 'apple.com': 'Apple' };
+  $('explicaProveedor').hidden = metodo === 'password';
+  if (metodo !== 'password') $('explicaProveedor').textContent =
+    `Tu cuenta usa ${nombres[metodo]}. Al eliminar te pediremos elegir esa cuenta otra vez para confirmar.`;
+  if (sesion) $('estado').textContent = 'Cuenta: ' + (sesion.email || 'sin correo');
+}
+
+NC.onEstado(e => {
+  sesion = e.tipo === 'dentro' ? e.usuario : (e.tipo === 'verificar' ? { email: e.email } : null);
+  pintar();
+});
+
+$('btnGoogle').addEventListener('click', async () => {
+  try { await NC.entrarConGoogle(); }
+  catch (e) { if (!NC.esCancelacion(e)) $('estado').textContent = '❌ ' + NC.errorAmigable(e); }
+});
+
+$('form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  if (!$('confirmo').checked) { $('estado').textContent = '❌ Marca la casilla para confirmar.'; $('confirmo').focus(); return; }
+  const metodo = sesion ? NC.metodoDeAcceso() : 'password';
+  if (!sesion) {
+    const e1 = validarEmail($('email').value), p1 = validarPasswordActual($('password').value);
+    if (!e1.ok) { $('estado').textContent = '❌ ' + e1.error; $('email').focus(); return; }
+    if (!p1.ok) { $('estado').textContent = '❌ ' + p1.error; $('password').focus(); return; }
+  } else if (metodo === 'password' && !$('password').value) {
+    $('estado').textContent = '❌ Escribe tu contraseña para confirmar.'; $('password').focus(); return;
+  }
+  $('boton').disabled = true; $('estado').textContent = 'Eliminando…';
+  try {
+    if (!sesion) await NC.entrar($('email').value, $('password').value);
+    await NC.eliminarCuenta(metodo === 'password' ? $('password').value : undefined);
+    terminado = true;
+    $('form').hidden = true; $('bloqueSinSesion').hidden = true;
+    $('estado').textContent = '✅ Tu cuenta y tus datos fueron eliminados.';
+  } catch (e) {
+    $('estado').textContent = NC.esCancelacion(e) ? 'Cancelaste la confirmación; tu cuenta sigue activa.' : '❌ ' + NC.errorAmigable(e);
+    $('boton').disabled = false;
+  }
+});
+</script>
+</body>
+</html>

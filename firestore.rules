@@ -1,0 +1,287 @@
+rules_version = '2';
+
+// ═══════════════════════════════════════════════════════════
+// NeuroCalma — reglas de seguridad de Firestore
+// - Cada persona solo puede leer y escribir SUS datos.
+// - Las cuentas de correo/contraseña deben confirmar su correo antes de guardar nada
+//   (Google y Apple ya llegan verificadas).
+// - Se valida la forma de cada documento (campos, tipos, tamaños).
+// - El aprendizaje compartido solo cambia junto con una valoración real
+//   de un mensaje propio, y solo por la diferencia exacta.
+// - El vocabulario compartido solo sube de 1 en 1, una palabra a la vez.
+// - El panel (sugerencias, vocabulario) solo lo usan las cuentas en admins/{uid},
+//   que se crean a mano desde la consola de Firebase.
+// Todo lo que no está permitido aquí está prohibido.
+// ═══════════════════════════════════════════════════════════
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function verificado() {
+      return request.auth.token.get('email_verified', false) == true
+        || request.auth.token.firebase.sign_in_provider in ['google.com', 'apple.com'];
+    }
+    function autenticado() { return request.auth != null && verificado(); }
+    function esDueno(uid) { return autenticado() && request.auth.uid == uid; }
+    function texto(v, minimo, maximo) { return v is string && v.size() >= minimo && v.size() <= maximo; }
+    function esAhora(v) { return v == request.time; }
+    function cambios() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function esAdmin() { return autenticado() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+
+    // ── Administradores del panel (solo lectura de tu propio registro; se crean en la consola) ──
+    match /admins/{uid} {
+      allow read: if autenticado() && request.auth.uid == uid;
+    }
+
+    // ── Perfil ─────────────────────────────────────────────
+    match /usuarios/{uid} {
+      allow read, delete: if esDueno(uid);
+
+      allow create: if esDueno(uid)
+        && request.resource.data.keys().hasOnly(['nombre', 'email', 'total_preguntas', 'creado_en', 'actualizado_en'])
+        && texto(request.resource.data.nombre, 1, 80)
+        && (request.resource.data.email == null || request.resource.data.email == request.auth.token.email)
+        && request.resource.data.total_preguntas == 0
+        && esAhora(request.resource.data.creado_en)
+        && esAhora(request.resource.data.actualizado_en);
+
+      allow update: if esDueno(uid)
+        && cambios().hasOnly(['nombre', 'total_preguntas', 'actualizado_en'])
+        && texto(request.resource.data.nombre, 1, 80)
+        && (request.resource.data.total_preguntas == resource.data.total_preguntas
+            || request.resource.data.total_preguntas == resource.data.total_preguntas + 1)
+        && (!cambios().hasAny(['actualizado_en']) || esAhora(request.resource.data.actualizado_en));
+
+      // ── Memoria del asistente: temas hablados, preferencias y qué le funcionó ──
+      match /memoria/{docId} {
+        allow read, delete: if esDueno(uid);
+        allow create, update: if esDueno(uid)
+          && docId == 'resumen'
+          && memoriaValida(request.resource.data);
+      }
+
+      // ── Perfil sensorial: sensibilidad por sentido, detonantes, qué le calma ──
+      match /perfil/{docId} {
+        allow read, delete: if esDueno(uid);
+        allow create, update: if esDueno(uid) && docId == 'sensorial' && perfilValido(request.resource.data);
+      }
+
+      // ── Registro de situaciones (lo que usa el dashboard y el análisis de patrones) ──
+      match /registros/{rid} {
+        allow read, delete: if esDueno(uid);
+        allow create: if esDueno(uid) && registroValido(request.resource.data)
+          && esAhora(request.resource.data.creado_en) && esAhora(request.resource.data.actualizado_en);
+        allow update: if esDueno(uid) && registroValido(request.resource.data)
+          && request.resource.data.creado_en == resource.data.creado_en
+          && esAhora(request.resource.data.actualizado_en);
+      }
+
+      // ── Conversaciones ───────────────────────────────────
+      match /conversaciones/{cid} {
+        allow read, delete: if esDueno(uid);
+
+        allow create: if esDueno(uid)
+          && request.resource.data.keys().hasOnly(['titulo', 'total_mensajes', 'creado_en', 'actualizado_en'])
+          && texto(request.resource.data.titulo, 1, 80)
+          && request.resource.data.total_mensajes is int
+          && request.resource.data.total_mensajes >= 0
+          && request.resource.data.total_mensajes <= 2
+          && esAhora(request.resource.data.creado_en)
+          && esAhora(request.resource.data.actualizado_en);
+
+        allow update: if esDueno(uid)
+          && cambios().hasOnly(['titulo', 'total_mensajes', 'actualizado_en'])
+          && texto(request.resource.data.titulo, 1, 80)
+          && request.resource.data.total_mensajes is int
+          && request.resource.data.total_mensajes >= 0
+          // +2 al conversar; menos al editar o borrar mensajes
+          && (request.resource.data.total_mensajes == resource.data.total_mensajes + 2
+              || request.resource.data.total_mensajes <= resource.data.total_mensajes)
+          && (!cambios().hasAny(['actualizado_en']) || esAhora(request.resource.data.actualizado_en));
+
+        // ── Mensajes ───────────────────────────────────────
+        match /mensajes/{mid} {
+          allow read, delete: if esDueno(uid);
+
+          allow create: if esDueno(uid)
+            && mensajeValido(request.resource.data)
+            && existsAfter(/databases/$(database)/documents/usuarios/$(uid)/conversaciones/$(cid));
+
+          // Lo único que se puede cambiar de un mensaje es su valoración,
+          // y solo en el mismo lote que actualiza el aprendizaje.
+          allow update: if esDueno(uid)
+            && cambios().hasOnly(['valoracion'])
+            && resource.data.rol == 'asistente'
+            && resource.data.get('item_id', null) is string
+            && (resource.data.get('respuesta_idx', null) is int || resource.data.get('seguimiento_idx', null) is int)
+            && request.resource.data.valoracion is int
+            && request.resource.data.valoracion >= 1
+            && request.resource.data.valoracion <= 10
+            && getAfter(/databases/$(database)/documents/aprendizaje5/$(resource.data.item_id)).data.ref_msg == mid;
+        }
+      }
+    }
+
+    function nivel(v, maximo) { return v == null || (v is int && v >= 0 && v <= maximo); }
+    function listaDe(v, permitidos, maximo) { return v is list && v.size() <= maximo && v.toSet().difference(permitidos.toSet()).size() == 0; }
+    function tiposEstrategia() { return ['respiracion', 'movimiento', 'presion', 'sensorial', 'presente', 'pensamiento', 'expresion', 'social', 'planeacion', 'descanso', 'autocompasion', 'profesional', 'info']; }
+    function detonantesValidos() { return ['ruido', 'luz', 'multitud', 'olor', 'textura', 'contacto', 'temperatura', 'cambio', 'social', 'exigencia', 'espera', 'pantallas', 'cansancio', 'otro']; }
+
+    function perfilValido(d) {
+      let s = d.get('sentidos', {});
+      return d.keys().hasOnly(['sentidos', 'detonantes', 'calman', 'evitar', 'notas', 'baja_estimulacion', 'actualizado_en'])
+        && esAhora(d.actualizado_en)
+        && s is map && s.keys().hasOnly(['auditivo', 'visual', 'tactil', 'olfativo', 'gustativo', 'vestibular', 'propioceptivo', 'interoceptivo'])
+        && nivel(s.get('auditivo', null), 4) && nivel(s.get('visual', null), 4) && nivel(s.get('tactil', null), 4) && nivel(s.get('olfativo', null), 4)
+        && nivel(s.get('gustativo', null), 4) && nivel(s.get('vestibular', null), 4) && nivel(s.get('propioceptivo', null), 4) && nivel(s.get('interoceptivo', null), 4)
+        && listaDe(d.get('detonantes', []), detonantesValidos(), 14)
+        && listaDe(d.get('calman', []), tiposEstrategia(), 13)
+        && listaDe(d.get('evitar', []), tiposEstrategia(), 13)
+        && (d.get('notas', '') is string && d.get('notas', '').size() <= 500)
+        && d.get('baja_estimulacion', false) is bool;
+    }
+
+    function registroValido(d) {
+      return d.keys().hasOnly(['fecha', 'lugar', 'detonantes', 'intensidad', 'intensidad_despues', 'estrategia', 'actividad', 'estrategia_texto',
+                               'notas', 'ruido', 'iluminacion', 'origen', 'creado_en', 'actualizado_en'])
+        && d.fecha is timestamp && d.fecha <= request.time + duration.value(5, 'm')
+        && d.lugar in ['casa', 'escuela', 'trabajo', 'transporte', 'publico', 'evento', 'exterior', 'otro']
+        && listaDe(d.detonantes, detonantesValidos(), 8)
+        && d.intensidad is int && d.intensidad >= 1 && d.intensidad <= 10
+        && nivel(d.get('intensidad_despues', null), 10)
+        && (d.get('estrategia', null) == null || d.estrategia in tiposEstrategia())
+        && texto(d.get('actividad', ''), 0, 80) && texto(d.get('estrategia_texto', ''), 0, 200) && texto(d.get('notas', ''), 0, 500)
+        && nivel(d.get('ruido', null), 4) && nivel(d.get('iluminacion', null), 4)
+        && d.get('origen', 'manual') in ['manual', 'chat'];
+    }
+
+    function memoriaValida(d) {
+      let perfil = d.get('perfil', {});
+      return d.keys().hasOnly(['temas', 'ultimo', 'actualizado_en', 'perfil', 'utiles', 'no_utiles', 'version', 'estrategias', 'aprendidas'])
+        && (d.get('version', null) == null || d.version is int)
+        && d.get('estrategias', {}) is map && d.get('estrategias', {}).size() <= 13
+        && d.get('aprendidas', {}) is map && d.get('aprendidas', {}).size() <= 100
+        && d.get('temas', {}) is map && d.get('temas', {}).size() <= 60
+        && (d.get('ultimo', null) == null || d.ultimo is map)
+        && perfil is map
+        && perfil.keys().hasOnly(['apodo', 'estilo'])
+        && (perfil.get('apodo', null) == null || texto(perfil.apodo, 1, 20))
+        && (perfil.get('estilo', null) == null || perfil.estilo in ['corto', 'detallado'])
+        && d.get('utiles', {}) is map && d.get('utiles', {}).size() <= 60
+        && d.get('no_utiles', {}) is map && d.get('no_utiles', {}).size() <= 60;
+    }
+
+    function mensajeValido(d) {
+      return d.keys().hasOnly(['rol', 'contenido', 'orden', 'es_crisis', 'creado_en', 'contexto',
+                               'item_id', 'respuesta_idx', 'seguimiento_idx', 'intencion', 'confianza', 'dentro_tema',
+                               'pendiente', 'ofrece_completa', 'pide_escala', 'escala', 'origen'])
+        && d.rol in ['usuario', 'asistente']
+        && texto(d.contenido, 1, 8000)
+        && d.orden is int
+        && d.es_crisis is bool
+        && esAhora(d.creado_en)
+        && (d.get('contexto', null) == null || texto(d.contexto, 0, 4000))
+        && (d.get('item_id', null) == null || texto(d.item_id, 1, 100))
+        && (d.get('respuesta_idx', null) == null || (d.respuesta_idx is int && d.respuesta_idx >= 0 && d.respuesta_idx < 20))
+        && (d.get('seguimiento_idx', null) == null || (d.seguimiento_idx is int && d.seguimiento_idx >= 0 && d.seguimiento_idx < 20))
+        && (d.get('intencion', null) == null || texto(d.intencion, 1, 30))
+        && (d.get('confianza', null) == null || d.confianza is number)
+        && (d.get('dentro_tema', null) == null || d.dentro_tema is bool)
+        && (d.get('pendiente', null) == null || texto(d.pendiente, 1, 100))
+        && (d.get('ofrece_completa', null) == null || d.ofrece_completa is bool)
+        && (d.get('pide_escala', null) == null || d.pide_escala in ['antes', 'despues'])
+        && (d.get('escala', null) == null || (d.escala is int && d.escala >= 0 && d.escala <= 10))
+        && (d.get('origen', null) == null || d.origen in ['local', 'mejorada']);
+    }
+
+    // ── Aprendizaje compartido ─────────────────────────────
+    // Documento por tópico: s{i} = suma de valoraciones, t{i} = cantidad, de la respuesta i;
+    // ss{i} / ts{i} lo mismo para el consejo de seguimiento i.
+    // (aprendizaje5 = contenido v5; la colección vieja «aprendizaje» ya no se usa.)
+    match /aprendizaje5/{itemId} {
+      allow read: if autenticado();
+      allow create: if autenticado() && aprendizajeValido(itemId, {});
+      allow update: if autenticado() && aprendizajeValido(itemId, resource.data);
+      allow delete: if esAdmin();
+    }
+
+    // ── Vocabulario compartido ─────────────────────────────
+    // vocabulario/global = { p: { palabra: { tema: n } }, ult: { palabra, tema }, actualizado_en }
+    // Cada escritura sube exactamente en 1 una sola palabra para un solo tema (la que dice «ult»).
+    match /vocabulario/{docId} {
+      allow read: if autenticado();
+      allow create: if autenticado() && docId == 'global' && vocabularioValido({});
+      allow update: if (autenticado() && docId == 'global' && vocabularioValido(resource.data)) || esAdmin();
+      allow delete: if esAdmin();
+    }
+
+    function vocabularioValido(viejo) {
+      let d = request.resource.data;
+      let w = d.ult.palabra;
+      let t = d.ult.tema;
+      let pViejo = viejo.get('p', {});
+      let wViejo = pViejo.get(w, {});
+      return d.keys().hasOnly(['p', 'ult', 'actualizado_en'])
+        && d.ult is map && w is string && t is string
+        && w.matches('^[a-z]{3,20}$') && t.matches('^[a-z_]{2,40}$')
+        && d.diff(viejo).affectedKeys().hasOnly(['p', 'ult', 'actualizado_en'])
+        && d.p.diff(pViejo).affectedKeys().hasOnly([w])
+        && d.p[w].diff(wViejo).affectedKeys().hasOnly([t])
+        && d.p[w][t] == wViejo.get(t, 0) + 1
+        && d.p.size() <= 3000
+        && esAhora(d.actualizado_en);
+    }
+
+    function aprendizajeValido(itemId, viejo) {
+      let d = request.resource.data;
+      let ruta = /databases/$(database)/documents/usuarios/$(request.auth.uid)/conversaciones/$(d.ref_conv)/mensajes/$(d.ref_msg);
+      let antes = get(ruta).data;
+      let despues = getAfter(ruta).data;
+      let k = antes.get('respuesta_idx', null) is int ? string(antes.respuesta_idx) : 's' + string(antes.seguimiento_idx);
+      let previa = antes.get('valoracion', 0);
+      let nueva = despues.valoracion;
+      let campos = ['s' + k, 't' + k, 'ref_conv', 'ref_msg', 'actualizado_en'];
+      return d.ref_conv is string && d.ref_msg is string
+        && antes.rol == 'asistente'
+        && antes.item_id == itemId
+        && nueva != previa
+        && d.diff(viejo).affectedKeys().hasOnly(campos)
+        && esAhora(d.actualizado_en)
+        && d['s' + k] == viejo.get('s' + k, 0) + nueva - previa
+        && ((previa == 0 && d['t' + k] == viejo.get('t' + k, 0) + 1)
+            || (previa != 0 && d['t' + k] == viejo.get('t' + k, 0)));
+    }
+
+    // ── Sugerencias anónimas ───────────────────────────────
+    // Preguntas que el asistente no supo responder, sin datos de quién las hizo.
+    // Cualquiera puede crearlas; solo el panel (admins) puede leerlas y borrarlas.
+    // ── Comentarios de la beta (usabilidad y accesibilidad) ──
+    // Sin datos de la cuenta: área, facilidad 1–5, texto y el contexto para reproducirlo (pantalla, dispositivo, preferencias).
+    match /comentarios_beta/{id} {
+      allow read, delete: if esAdmin();
+      allow create: if autenticado() && comentarioValido(request.resource.data);
+    }
+    function comentarioValido(d) {
+      return d.keys().hasOnly(['area', 'facilidad', 'texto', 'pagina', 'plataforma', 'ancho', 'prefs', 'version', 'creado_en'])
+        && d.area in ['teclado', 'legibilidad', 'movil', 'preferencias', 'chat', 'espacio', 'calma', 'otro']
+        && (d.facilidad == null || (d.facilidad is int && d.facilidad >= 1 && d.facilidad <= 5))
+        && texto(d.texto, 3, 1000)
+        && d.pagina in ['chat', 'mi-espacio', 'calma', 'otra']
+        && d.plataforma in ['web', 'android', 'ios']
+        && d.ancho is int && d.ancho >= 0 && d.ancho <= 10000
+        && d.prefs is map && d.prefs.keys().hasOnly(['tema', 'letra', 'baja', 'movimiento', 'modo'])
+        && d.prefs.tema in ['claro', 'oscuro'] && d.prefs.letra is int && d.prefs.letra >= 8 && d.prefs.letra <= 40
+        && d.prefs.baja is bool && d.prefs.movimiento is bool && d.prefs.modo in ['normal', 'mejorada']
+        && texto(d.version, 1, 10)
+        && esAhora(d.creado_en);
+    }
+
+    match /sugerencias/{id} {
+      allow read, delete: if esAdmin();
+      allow create: if autenticado()
+        && request.resource.data.keys().hasOnly(['texto', 'creado_en'])
+        && texto(request.resource.data.texto, 2, 160)
+        && esAhora(request.resource.data.creado_en);
+    }
+  }
+}

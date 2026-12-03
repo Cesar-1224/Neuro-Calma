@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "451467261406",
+    "project_id": "neuro-calma",
+    "storage_bucket": "neuro-calma.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:451467261406:android:b0c683f3a221c1734b594f",
+        "android_client_info": {
+          "package_name": "com.neurocalma.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "451467261406-9kaco2bc17ginoclqi48en7dkl1t6ep0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.neurocalma.app",
+            "certificate_hash": "ac5b7b98ea11e6f8498d027d6186124be03c36b6"
+          }
+        },
+        {
+          "client_id": "451467261406-ikev0kkcb93gnblds3duf4qlq1voge0s.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAk4oMV_7elmJPd_dMR4kFF4-fKCVKjs9k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "451467261406-ikev0kkcb93gnblds3duf4qlq1voge0s.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NeuroCalma</string>
+    <string name="title_activity_main">NeuroCalma</string>
+    <string name="package_name">com.neurocalma.app</string>
+    <string name="custom_url_scheme">com.neurocalma.app</string>
+    <string name="atajo_calma">Calma rápida</string>
+    <string name="atajo_calma_largo">Calma rápida</string>
+    <string name="atajo_registrar">Registrar</string>
+    <string name="atajo_registrar_largo">Registrar una situación</string>
+    <string name="atajo_patrones">Mis patrones</string>
+    <string name="atajo_patrones_largo">Ver mis patrones</string>
+</resources>

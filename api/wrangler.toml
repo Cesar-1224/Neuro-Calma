@@ -1,0 +1,36 @@
+# NeuroCalma API — Cloudflare Workers (plan gratuito, sin tarjeta)
+# Publicar:  cd api  →  npx wrangler login  →  npx wrangler deploy
+name = "neurocalma-api"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# IA incluida en Cloudflare (cuota gratis diaria). No necesita llaves.
+[ai]
+binding = "AI"
+
+# Respaldo gratis si OpenAI falla o tarda.
+[vars]
+FIREBASE_PROJECT_ID = "neuro-calma"
+MODELO = "@cf/meta/llama-3.1-8b-instruct"
+# Respuesta mejorada (v5.6): OpenAI. La llave NO va aquí; es un secreto:
+#   npx wrangler secret put OPENAI_API_KEY        (publicada)
+#   archivo api/.dev.vars con OPENAI_API_KEY=...  (solo para «npx wrangler dev», no se sube a git)
+OPENAI_MODELO = "gpt-5.4-mini"
+OPENAI_RAZONAMIENTO = "low"
+OPENAI_TIEMPO_MS = "12000"
+# Orígenes que pueden llamar a la API (web publicada, apps Android/iOS con Capacitor y pruebas locales)
+ORIGENES = "https://neuro-calma.web.app,https://neuro-calma.firebaseapp.com,https://localhost,capacitor://localhost,http://localhost:5000,http://localhost:5002"
+
+# Límite por cuenta: 20 peticiones por minuto en cada ruta
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+[observability]
+enabled = true
+head_sampling_rate = 1

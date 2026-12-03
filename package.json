@@ -1,0 +1,51 @@
+{
+  "name": "neurocalma-firebase",
+  "version": "5.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/motor.test.mjs tests/memoria.test.mjs tests/validacion.test.mjs tests/analisis.test.mjs tests/nativo.test.mjs tests/api.test.mjs tests/mejorada.test.mjs tests/biblioteca.test.mjs tests/patrones.test.mjs tests/comentarios.test.mjs",
+    "test:reglas": "npm install --no-save --legacy-peer-deps @firebase/rules-unit-testing@4 firebase@11 && firebase emulators:exec --only firestore \"node --test tests/reglas.test.mjs\"",
+    "local": "firebase emulators:start",
+    "deploy": "firebase deploy --only hosting,firestore",
+    "android": "node scripts/construir-movil.mjs && node scripts/preparar-android.mjs && npx cap sync android && npx cap open android",
+    "ios": "node scripts/construir-movil.mjs && node scripts/preparar-ios.mjs && npx cap sync ios && npx cap open ios",
+    "sync": "node scripts/construir-movil.mjs && npx cap sync",
+    "iconos": "npx @capacitor/assets generate --iconBackgroundColor \"#012059\" --iconBackgroundColorDark \"#012059\" --splashBackgroundColor \"#012059\" --splashBackgroundColorDark \"#012059\"",
+    "preparar:android": "node scripts/preparar-android.mjs",
+    "preparar:ios": "node scripts/preparar-ios.mjs",
+    "api:deploy": "cd api && npx wrangler deploy",
+    "api:login": "cd api && npx wrangler login",
+    "api:dev": "cd api && npx wrangler dev",
+    "movil": "node scripts/construir-movil.mjs",
+    "android:apk": "node scripts/construir-movil.mjs && node scripts/preparar-android.mjs && npx cap sync android && cd android && gradlew assembleDebug",
+    "revisar:biblioteca": "node scripts/revisar-biblioteca.mjs",
+    "patrones:prueba": "node scripts/vista-inicial.mjs",
+    "probar:accesibilidad": "node scripts/probar-accesibilidad.mjs"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.34.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/assets": "^3.0.5",
+    "playwright": "^1.50.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0",
+    "@capacitor-firebase/authentication": "^8.0.0",
+    "firebase": "^12.19.0",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/browser": "^8.0.0",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/keyboard": "^8.0.0",
+    "@capacitor/network": "^8.0.0"
+  }
+}

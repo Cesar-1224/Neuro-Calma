@@ -1,0 +1,507 @@
+═══════════════════════════════════════════════════════
+   NEUROCALMA — Firebase + Web + Android + iOS
+═══════════════════════════════════════════════════════
+
+Todo corre con el plan gratuito "Spark" de Firebase (no pide tarjeta):
+  • Firebase Hosting ........ la página (con HTTPS)
+  • Firebase Authentication . registro e inicio de sesión
+  • Cloud Firestore ......... base de datos con tiempo real
+  • La IA corre en el navegador (js/motor.js), igual que la versión en Python.
+
+ESTRUCTURA
+  public/                     ← lo que se publica
+    index.html                ← tu app (mismo diseño; ahora con correo y contraseña)
+    js/firebase-config.js     ← AQUÍ pegas los datos de tu proyecto
+    js/neurocalma-firebase.js ← login + base de datos + tiempo real
+    js/motor.js               ← motor de IA
+    js/memoria.js             ← lo que el asistente aprende de cada persona
+    js/mejorada.js            ← modo de respuesta normal / mejorada (v5.6)
+    js/datos-prueba.js        ← conjuntos de prueba identificados para el análisis de patrones (v5.6)
+    js/comentarios.js         ← «Comentarios de la beta» (usabilidad y accesibilidad) (v5.6)
+    js/analisis.js            ← análisis de patrones, recomendaciones y planes (v5.3)
+    js/movil.js               ← detalles para celular: botón atrás, sin conexión, atajos (v5.4–5.5)
+    js/nativo.js              ← vibración, compartir, exportar y recordatorios del celular (v5.5)
+    calma.html, js/calma.js   ← Calma rápida: respiración guiada, 5-4-3-2-1, presión (v5.5)
+    mi-espacio.html, js/mi-espacio.js ← perfil sensorial, registro, dashboard y biblioteca (v5.3)
+    panel.html, js/panel.js   ← panel de aprendizaje (solo administradores)
+    js/login.js, css/login.css← pantalla de acceso (correo, Google, Apple en iPhone)
+    js/validacion.js          ← reglas de validación de nombre, correo y contraseña
+    base_conocimiento.json    ← respuestas de la IA (edítalo y vuelve a publicar)
+    expr/                     ← expresiones del avatar
+    privacidad.html           ← aviso de privacidad (lo piden las tiendas; llena los [CORCHETES])
+    eliminar-cuenta.html      ← borrar cuenta y datos (obligatorio en App Store y Google Play)
+    manifest.webmanifest, sw.js, icons/  ← app instalable (PWA)
+  capacitor.config.json       ← apps nativas Android/iOS (Capacitor 8)
+  assets/                     ← ícono y pantalla de inicio para las apps
+  nativo/android/            ← aquí va google-services.json (Firebase → app Android)
+  nativo/ios/                ← aquí va GoogleService-Info.plist (Firebase → app iOS)
+  scripts/preparar-*.mjs     ← configuran Android/iOS solos (los llama npm run android / ios)
+  scripts/construir-movil.mjs← arma www/ para las apps, con Firebase incluido (v5.5)
+  codemagic.yaml              ← compilar iOS en la nube sin Mac
+  firestore.rules             ← SEGURIDAD: cada quien solo ve sus datos
+  firebase.json, .firebaserc  ← configuración de despliegue
+  contenido/                  ← fuente editable del contenido (construir.py lo valida)
+  api/                        ← API propia en Cloudflare Workers (v5.4; OpenAI en v5.6)
+  docs/                       ← guía móvil y API, evidencias
+  tests/                      ← pruebas
+
+═══════════════════════════════════════════════════════
+PUBLICARLA (una sola vez, ~15 minutos)
+═══════════════════════════════════════════════════════
+
+1. CREA EL PROYECTO
+   https://console.firebase.google.com → "Crear proyecto"
+   (Google Analytics: no es necesario.)
+
+2. ACTIVA EL LOGIN
+   Compilación → Authentication → Comenzar →
+   Método de acceso → "Correo electrónico/contraseña" → Habilitar → Guardar.
+   (Recomendado) Configuración → Política de contraseñas → mínimo 8 caracteres.
+   (Opcional) Plantillas → idioma Español, para el correo de "olvidé mi contraseña".
+
+3. CREA LA BASE DE DATOS
+   Compilación → Firestore Database → Crear base de datos →
+   Edición Standard → Ubicación: us-west2 (Los Ángeles), la más cercana a Tijuana →
+   "Iniciar en modo de producción".
+   (La ubicación no se puede cambiar después.)
+
+4. REGISTRA LA APP WEB Y COPIA SU CONFIGURACIÓN
+   ⚙ Configuración del proyecto → General → "Tus apps" → icono </> →
+   ponle un nombre (NeuroCalma) → Registrar.
+   Copia el bloque firebaseConfig y pégalo en  public/js/firebase-config.js
+   (estos datos son públicos por diseño; la seguridad está en firestore.rules).
+
+5. INSTALA LAS HERRAMIENTAS (en tu PC)
+   • Node.js 20 o superior: https://nodejs.org
+   • En una terminal (CMD o PowerShell):
+        npm install -g firebase-tools
+        firebase login
+
+6. CONECTA LA CARPETA CON TU PROYECTO
+   En la carpeta neurocalma-firebase:
+        firebase use --add
+   (elige tu proyecto; esto actualiza .firebaserc)
+
+7. PUBLICA
+        firebase deploy --only hosting,firestore
+
+   Listo: tu app queda en  https://TU-PROYECTO.web.app
+
+Para actualizar después (cambiaste respuestas, reglas, etc.):
+        firebase deploy --only hosting,firestore
+
+═══════════════════════════════════════════════════════
+BETA 5.6 — ENTREGABLES DEL AVANCE (ver docs/beta-entregables.md)
+═══════════════════════════════════════════════════════
+• Biblioteca revisada: npm run revisar:biblioteca → docs/revision-biblioteca.md (10/10 criterios, 955 estrategias).
+  Sello de revisión visible en Mi espacio → Estrategias.  Decisión de IA generativa: docs/decision-ia-generativa.md
+• Vista inicial de patrones: Mi espacio → Mis patrones → «Vista inicial: horario, lugar y estímulo» (3 tablas de cruce,
+  situaciones típicas, hallazgos). «Datos que estás viendo» permite ver los conjuntos de prueba PRUEBA-A/B/C
+  (identificados, nunca se guardan). npm run patrones:prueba → docs/analisis-patrones-inicial.md (12/12 patrones).
+• Usabilidad y accesibilidad: npm run probar:accesibilidad → docs/pruebas-usabilidad-accesibilidad.md (69/69, WCAG 2.2 AA).
+  Botón «Comentarios de la beta» (chat y Mi espacio) → Firestore comentarios_beta → panel.html «Comentarios beta» (CSV).
+  Correcciones: contraste del texto gris, textos ≥ 12 px, objetivos táctiles ≥ 24 px, campos de 16 px, pestañas con flechas.
+• Reglas: nueva colección comentarios_beta → publicar con  firebase deploy --only hosting,firestore
+• Pruebas: 159 automáticas (npm test).
+
+═══════════════════════════════════════════════════════
+NOVEDADES v5.6 — RESPUESTA NORMAL Y RESPUESTA MEJORADA
+═══════════════════════════════════════════════════════
+Junto al cuadro de texto del chat hay un selector «Normal | Mejorada» (se guarda en cada dispositivo).
+
+• Normal (predeterminada): solo el motor local con la memoria cargada (base de conocimiento, aprendizaje
+  y lo que sabe de la persona). Funciona sin internet y no envía nada.
+  Más amplitud: 62 respuestas y 56 consejos nuevos (contenido/p7_ampliacion_v56.py; 498 respuestas y 471 consejos en total),
+  más frases de empatía, transiciones y preguntas, nuevas formas de pedir aclaración cuando no entiende, y ya no repite
+  frases de las últimas 4 respuestas (antes solo de la última).
+  Medición (14 mensajes × 25 semillas): primeras respuestas distintas 89 → 106; repeticiones en 6 turnos de «otra» 8 → 2.
+• Mejorada: el motor local responde primero (borrador, tema, estrategias no vistas, perfil y lo que le ha servido)
+  y la API lo mejora con OpenAI (gpt-5.4-mini). La pregunta final del motor (escala 1–10, otro tema, plan) se conserva.
+  Respaldo: Workers AI; si todo falla o tarda más de 25 s, se queda la respuesta local. Las respuestas mejoradas llevan
+  la etiqueta «Respuesta mejorada con IA». Crisis, registros, patrones y escalas siempre se responden en el dispositivo.
+• API 1.1: proveedor OpenAI con la llave como secreto de Cloudflare (store:false), mismos filtros de seguridad,
+  revisión de crisis antes y después, límite por cuenta. El resumen con IA de Mi espacio solo se usa en modo Mejorada.
+• Reglas: los mensajes pueden guardar  origen: "mejorada".
+• Pruebas: 148 automáticas en ese momento (nuevas: tests/mejorada.test.mjs y 5 de la API con OpenAI simulado).
+
+PUBLICAR 5.6
+  API:      cd api ; npx wrangler secret put OPENAI_API_KEY ; npx wrangler deploy ; cd ..
+  Web:      firebase deploy --only hosting,firestore   (las reglas cambiaron: campo «origen»)
+  Android:  npm install ; npm run android
+  Requisito: apiConfig.url en public/js/firebase-config.js con la dirección del Worker.
+
+═══════════════════════════════════════════════════════
+NOVEDADES v5.5 — APP MÓVIL COMPLETA (la web sigue igual de completa)
+═══════════════════════════════════════════════════════
+Guía paso a paso: docs/guia-movil-y-api.txt  (incluye qué hacer en Cloudflare)
+
+  • Calma rápida (calma.html): para un momento difícil, en 3 toques.
+      intensidad antes → respirar 1 o 3 min (inhala 4, exhala 6) / aterrizar 5-4-3-2-1 / presión y soltar
+      → intensidad después → se guarda en «Mis registros» (con lugar y detonantes opcionales).
+      Funciona sin cuenta y sin internet; en baja estimulación o «reducir movimiento» es solo texto.
+      Línea de la Vida y 911 siempre visibles. Si la intensidad sube, lo dice sin culpa y ofrece ayuda.
+      Acceso: barra lateral del chat, encabezado de Mi espacio, atajos del ícono (Android y PWA).
+  • App sin internet desde el primer arranque: npm run android arma www/ con Firebase incluido.
+  • Recordatorio diario (solo app): Perfil sensorial → Recordatorio diario. Notificación local,
+    sin servidores; al tocarla abre «Registrar».
+  • Exportar mis registros (CSV): en la app abre «Compartir»; en la web descarga el archivo.
+    Abre en Excel con acentos correctos y está protegido contra fórmulas maliciosas.
+  • Compartir resumen: manda el resumen de patrones por WhatsApp, correo, etc. (web: lo copia).
+  • Vibración suave al respirar y al guardar (se apaga en baja estimulación).
+  • Atajos (mantener presionado el ícono): Calma rápida, Registrar, Mis patrones.
+  • Botón atrás: en Calma rápida primero detiene la técnica; enlaces neurocalma://abrir/…
+  • Android: versión automática desde package.json, sin respaldo en la nube de datos
+    locales, permisos mínimos (notificaciones y vibración), ícono de notificación propio.
+  • Corrección: algunos elementos ocultos de Mi espacio se mostraban por el estilo .fila.
+  • Pruebas: 136 automáticas + recorridos en navegador (chat, Mi espacio, API, móvil, Calma).
+
+PUBLICAR 5.5
+  Web:      firebase deploy --only hosting        (las reglas no cambiaron)
+  API:      cd api ; npx wrangler deploy ; cd ..  (solo si cambiaste algo de la API)
+  Android:  npm install ; npm run android         (abre Android Studio → ▶)
+
+═══════════════════════════════════════════════════════
+NOVEDADES v5.4 — API PROPIA (GRATIS) Y APPS MÓVILES
+═══════════════════════════════════════════════════════
+Guía paso a paso: docs/guia-movil-y-api.txt
+
+API propia en Cloudflare Workers (carpeta api/, sin tarjeta, plan gratuito):
+- /v1/conversar: la IA responde SOLO cuando el motor local no entiende (o cuando escucha sin
+  ninguna pista). El motor local sigue revisando crisis y peligro antes y después de la IA.
+- /v1/analizar: patrones calculados en el servidor + resumen escrito por la IA con números reales
+  (si inventa una cifra, se descarta) + recomendaciones de la biblioteca. No se envían notas.
+- Seguridad: valida el token de Firebase (solo cuentas de NeuroCalma), CORS solo para la web y
+  las apps, límite de 20 peticiones por minuto por cuenta, filtros contra dosis/medicamentos/
+  diagnósticos, no guarda textos.
+- Si la API no está configurada, falla o se acaba la cuota, la app funciona igual con el motor local.
+- Se activa pegando la dirección en public/js/firebase-config.js (apiConfig.url).
+- Cada persona puede apagarla en la barra lateral («IA en línea»).
+- Publicar:  cd api → npm install → npx wrangler login → npx wrangler deploy
+
+Móvil (Android / iOS con Capacitor):
+- Botón atrás de Android, aviso sin conexión, áreas seguras en Mi espacio y panel,
+  enlaces externos fuera de la app (plugins @capacitor/app y @capacitor/browser).
+- Android: npx cap add android → npm run iconos → npm run android (abre Android Studio).
+- iOS: Codemagic → TestFlight (codemagic.yaml).
+
+Publicar la web:  firebase deploy --only hosting   (no cambian las reglas)
+
+═══════════════════════════════════════════════════════
+NOVEDADES v5.3.2 — CORRECCIONES CON CONVERSACIONES DE PRUEBA
+═══════════════════════════════════════════════════════
+- «Estoy bien», «aquí nomás», «más o menos»: respuesta neutral (antes felicitaba o no entendía).
+- «Solo quería platicar», «cuéntame algo»: platica con un dato curioso y una pregunta.
+- «Ya no quiero nada», «nada tiene sentido»: pregunta directo si hay riesgo y da la Línea de la Vida;
+  si la persona dice que sí, responde como crisis; si dice que no, la acompaña con la tristeza.
+- «Ya intenté con audífonos / la música»: da otra opción que no repita eso.
+- «No puedo cambiarme de lugar», «no me dejan»: alternativa dentro del mismo tema.
+- «No sé cómo decirle…»: ayuda a expresarlo sobre lo que se viene hablando.
+- «Sí quiero hablar de eso»: escucha en lugar de dar un consejo.
+- «Ya estoy un poco mejor»: cuenta como que funcionó.
+- El reflejo automático usa preguntas del tema en lugar de «¿cómo te hace sentir eso?».
+- Elige la respuesta también por lo que se dijo antes (examen → no responde de entrevistas;
+  camión → no da consejos para manejar; pelea con un hermano → familia, no ruptura de pareja).
+- Mensajes cortos a media plática («es de matemáticas») siguen el tema; ya no dice «eso se sale de lo que sé».
+- «Explícame el paso 2» cuando no había pasos: lo arma paso a paso.
+- Palabras clave corregidas (contenido/p6_correcciones.py): «estudio/estudiar» ya no van a citas médicas,
+  «cambio» ya no manda a cambios de rutina, «platicar» ya no manda a ansiedad social, y más.
+Publicar:  firebase deploy --only hosting   (no cambian las reglas)
+
+═══════════════════════════════════════════════════════
+NOVEDADES v5.3.1 — YA NO SE QUEDA ATORADO ESCUCHANDO
+═══════════════════════════════════════════════════════
+- El reflejo automático («Te entiendo, ¿cómo te hace sentir eso?») sale como mucho 2 veces seguidas;
+  después ofrece algo concreto sobre lo que la persona contó.
+- «Dime cómo me podrías ayudar», «dame la respuesta», «ayúdame», «no sé qué hacer», «¿qué me recomiendas?»
+  siempre dan una estrategia del tema que se viene platicando (no otra pregunta).
+- «¿Qué me estás diciendo?» se toma como queja: se disculpa y reorienta.
+- «Trabajando en actividades escolares» = escuela (no el trabajo).
+- Reflejo correcto cuando el cansancio es físico y mental a la vez.
+- Saludo: «Hace rato hablamos de…» en lugar de «La última vez (hoy)».
+Publicar:  firebase deploy --only hosting   (no cambian las reglas)
+
+═══════════════════════════════════════════════════════
+NOVEDADES v5.3 — PERFIL SENSORIAL, REGISTRO Y PATRONES
+═══════════════════════════════════════════════════════
+Nueva pantalla «Mi espacio sensorial» (botón en la barra lateral del chat, o /mi-espacio.html):
+- Mis patrones (dashboard): situaciones registradas, intensidad promedio, cuánto baja con estrategia,
+  detonantes frecuentes, por lugar, por horario, qué estrategia funciona, tendencia de 8 semanas,
+  resumen en texto, 5 recomendaciones con su razón y «Generar un plan» (antes / durante / después).
+- Registrar: lugar, detonantes, ruido, iluminación, intensidad 1–10, estrategia usada y cómo quedó después.
+  Al guardar, sugiere 3 estrategias para la próxima vez.
+- Mis registros: historial con editar y borrar.
+- Perfil sensorial: sensibilidad por sentido, detonantes conocidos, qué te calma y qué prefieres evitar.
+- Estrategias: biblioteca con 841 respuestas y consejos, con filtros por tipo y tema y búsqueda.
+- Modo de baja estimulación (también en el chat): sin animaciones ni avatar y con colores suaves.
+
+En el chat:
+- «anota que me abrumé en el metro por el ruido, un 8» → crea el registro (si falta la intensidad, la pregunta).
+- «¿qué patrones ves en mis registros?» → resumen de tus patrones.
+- El perfil y los registros cambian qué estrategia elige: lo que te calma sube, lo que evitas no sale,
+  y lo que en tus registros te bajó la intensidad tiene prioridad.
+
+Contenido: 436 respuestas (antes 367) y 415 consejos (antes 326) con versiones por lugar
+(escuela, trabajo, casa, transporte) y por momento (antes / después). Archivos contenido/p5*.py.
+
+IMPORTANTE: esta versión cambia las reglas. Publica con:
+        firebase deploy --only hosting,firestore
+
+═══════════════════════════════════════════════════════
+NOVEDADES v5.2 — RAZONAMIENTO LOCAL (sin IA externa)
+═══════════════════════════════════════════════════════
+- Causa y efecto: «estoy enojado porque mi jefe me grita» → reconoce el enojo y atiende la causa (trabajo).
+- Tiempo: «mañana tengo un concierto…» → prioriza prepararse; «ayer tuve un meltdown…» → prioriza recuperarse.
+- Tipo de pregunta: «¿es normal…?», «¿qué es…?», «¿por qué me siento así?» → explica; «¿cómo…?» → da pasos.
+  «¿Por qué me siento así?» sin tema nuevo se refiere a lo que venían hablando.
+- Referencias: «explícame el paso 2», «la primera opción» → amplía ese punto de la respuesta anterior.
+- Avances: «ya no me molesta tanto el ruido» → lo celebra, pregunta qué ayudó y lo cuenta como positivo.
+- Atascado: tras varios «no me sirve / no / tampoco», deja de dar ideas al azar, pregunta qué le ha
+  servido antes, recuerda lo que le sirvió otras veces y, en temas pesados, sugiere apoyo profesional.
+- Razonamiento visible: cada respuesta trae su explicación (intención, tema, candidatos, causa, tiempo,
+  emoción, lugar, estrategia). Sale en la consola del navegador y en el panel, pestaña «Probar el motor»
+  (esa pestaña no guarda nada). No se guarda en la base de datos: no hay que cambiar reglas.
+- «Concierto/fiesta/boda» ya no se confunden con «súper/plaza» al elegir la respuesta.
+
+Para publicar esta versión basta:   firebase deploy --only hosting
+
+═══════════════════════════════════════════════════════
+NOVEDADES v5.1 — CONVERSACIÓN MÁS NATURAL
+═══════════════════════════════════════════════════════
+  Publicar:  firebase deploy --only hosting   (las reglas no cambiaron)
+  • Refleja lo que le cuentas antes de aconsejar: «Entiendo: es un cansancio
+    más mental que físico, se te han ido juntando muchas cosas y sientes que
+    ya estás al límite.»
+  • «No me refiero a eso…»: pide perdón y, si dices de qué sí, cambia de tema.
+  • «No tiene sentido lo que me dices» / «analízate»: se disculpa, resume lo
+    que entendió de la conversación y pregunta si quieres que te escuche, ideas
+    para hoy o un plan paso a paso. Si insistes, no repite la misma disculpa.
+  • Modo escucha («solo quiero que me escuches»): refleja y pregunta, sin
+    llenarte de consejos, hasta que pidas ideas.
+  • Si cuentas algo a mitad de la plática sin pedir consejo, primero escucha.
+  • «¿Cómo actúo ante esto?», «¿qué hago ahora?»: pasos concretos del tema.
+  • «¿Sabes quién soy?»: tu nombre, de qué han hablado y qué te funciona.
+  • «Gracias, ya sé qué hacer»: cierra con calidez, sin empujar otro tema.
+  • «No» según lo que se preguntó: si ofreció otro tema, se queda en el actual;
+    si fue una pregunta abierta, propone algo distinto sin sermón.
+  • «Un poco cansado» ya no se trata como burnout.
+  • Elige la respuesta que más se parece a lo que escribiste
+    («mi jefe me grita» → cómo actuar cuando te gritan en el trabajo).
+
+═══════════════════════════════════════════════════════
+NOVEDADES v5 — RESPUESTAS NUEVAS Y APRENDIZAJE CONTINUO
+═══════════════════════════════════════════════════════
+  Para publicar esta versión (desde la carpeta neurocalma-firebase):
+        firebase deploy --only hosting,firestore
+  (hay que subir las dos cosas: la app Y las reglas nuevas; si solo subes
+   hosting, guardar la memoria y el vocabulario fallará por permisos).
+
+  CONTENIDO (todo revisado y reescrito)
+  • 60 temas (11 nuevos: estrés, meltdowns, sobrepensar, tensión en el cuerpo,
+    duelo, nervios por exámenes/exposiciones/entrevistas, sensibilidad al rechazo,
+    contacto físico, conflictos en la familia, poner límites, tomar decisiones).
+  • 366 respuestas y 326 consejos de seguimiento, en español de México, sin
+    marcas comerciales, sin inglés, sin mayúsculas tipo grito ni datos dudosos.
+  • Cada respuesta tiene un TIPO de estrategia (respiración, movimiento,
+    presión profunda, ajustes sensoriales, volver al presente, ordenar
+    pensamientos, expresarte, apoyarte en otros, planear, descanso,
+    autocompasión, apoyo profesional, información). El aprendizaje usa esto.
+  • La primera respuesta de un tema siempre es práctica (no empieza con
+    «busca un profesional»), y en crisis va directo a algo para el cuerpo.
+
+  ENTIENDE MEJOR (prueba con 454 frases reales: 98-100%; antes 62-66%)
+  • Modismos y abreviaturas: «toy», «xq», «q», «tngo», «muuuy», «agüitado»,
+    «encabronada», «bajoneado», «me da hueva», «estresadísimo», «solito».
+  • «bien/súper/re + adjetivo» = «muy» («estoy bien enojada» ya no se confunde
+    con «estoy bien»); «me cuesta trabajo» no habla del trabajo.
+  • Ya no confunde «me voy a mudar» con una despedida, «se me olvida todo» con
+    «borra mis datos», ni «no tengo a nadie» con un simple «no».
+  • Si no está seguro, PREGUNTA («¿te refieres a la ansiedad?») en vez de adivinar.
+  • Entiende «¿por qué?», «dame pasos», «ya me lo dijiste», «no me ayudas».
+  • Detecta violencia («mi pareja me golpea») además de crisis, con el 911.
+
+  APRENDE CON EL TIEMPO
+  • Botones «Me sirvió / No me sirvió» debajo de cada respuesta (con el mismo
+    estilo de los botones Editar). También sirve escribirlo.
+  • Escala del 1 al 10: cuando alguien llega mal, le pregunta qué tan fuerte lo
+    siente; después de la estrategia vuelve a preguntar. Si bajó, aprende solo
+    que eso le funcionó (sin que la persona tenga que decir «me sirvió»).
+  • Perfil de estrategias por persona: si le sirve respirar o moverse, lo
+    prioriza en TODOS los temas, y le agrega un consejo de ese tipo aunque la
+    respuesta principal sea de otro. En simulación, la primera respuesta ya trae
+    el tipo correcto 13% de las veces al inicio y 62% después de 7 conversaciones.
+  • Para todas las personas: cada respuesta compite por su promedio de
+    valoraciones (con un ajuste para que un solo voto no la haga «ganadora») y
+    las poco probadas se siguen probando de vez en cuando. «Gracias» cuenta como
+    una señal suave (8), «no entendí» como señal suave negativa (5).
+  • «Sí me sirvió lo de la vez pasada» en una conversación nueva se aplica a la
+    respuesta correcta de la conversación anterior.
+  • Aprende palabras: si no entiende «ando chipil» y luego la persona aclara
+    «me siento triste», recuerda que «chipil» = tristeza (para esa persona de
+    inmediato, y para todas cuando 3 personas coinciden). También aprende con
+    «cuando digo X me refiero a Y».
+  • «Mi plan» / «hazme un plan para la ansiedad»: arma un plan con lo que a esa
+    persona le ha funcionado primero, y lo mejor valorado después.
+  • «¿Qué me ha funcionado?» ahora también dice qué TIPO de estrategias le sirven.
+  • «Olvida lo que sabes de mí» borra la memoria (pide confirmación).
+  • No repite consejos en conversaciones largas (antes solo «veía» los últimos
+    8 intercambios; ahora 30).
+  • La memoria de la versión anterior se migra sola: conserva temas, apodo y
+    estilo; lo demás empieza de cero porque las respuestas cambiaron.
+    Las valoraciones viejas se quedan en la colección «aprendizaje» (ya no se usa);
+    las nuevas van a «aprendizaje5».
+  • Aviso de privacidad actualizado (24/10/2026): explica el perfil de
+    estrategias, la escala 1-10, las palabras aprendidas y el vocabulario
+    compartido anónimo. Si ya publicaste en Google Play / App Store, revisa que
+    tu formulario de privacidad siga coincidiendo con el aviso.
+
+═══════════════════════════════════════════════════════
+PANEL DE APRENDIZAJE  (https://TU-PROYECTO.web.app/panel)
+═══════════════════════════════════════════════════════
+  Muestra: preguntas que no entendió (agrupadas, con lo que el motor diría hoy),
+  cómo califican cada respuesta (mejor y peor valoradas) y las palabras que
+  aprendió (con botón para quitar las incorrectas).
+
+  Darte acceso (una sola vez):
+   1. Abre /panel y entra con tu cuenta. Te mostrará tu identificador (uid).
+   2. Consola de Firebase → Firestore → base de datos "default" →
+      «Iniciar colección» → ID: admins → ID de documento: TU uid →
+      campo  nombre = Cesar  → Guardar.
+   3. Recarga /panel.
+  Nadie puede hacerse administrador desde la app (las reglas lo impiden).
+
+═══════════════════════════════════════════════════════
+CÓMO AGREGAR O CAMBIAR CONTENIDO
+═══════════════════════════════════════════════════════
+  Opción A (recomendada, con revisión automática; necesitas Python 3):
+     1. Edita contenido/p1_charla_sensorial.py … p4_social_contextos.py
+        (cada tema es un bloque T(...); las instrucciones están en construir.py)
+     2. python contenido/construir.py      ← valida y escribe base_conocimiento.json
+     3. npm test                            ← prueba que siga entendiendo bien
+     4. firebase deploy --only hosting
+  Opción B: editar public/base_conocimiento.json directamente.
+  Reglas importantes:
+   • Agrega respuestas AL FINAL de cada lista: las valoraciones se guardan por
+     posición (respuesta 0, 1, 2…). Si insertas en medio, se recorren.
+   • Máximo 20 respuestas y 20 consejos por tema.
+   • Palabras clave: '~palabra' = pista débil (lugares como «súper», frases
+     genéricas); '=palabra' = solo esa palabra exacta.
+   • Usa el panel para ver qué preguntas no entendió y agrégalas como palabras
+     clave del tema correcto.
+
+═══════════════════════════════════════════════════════
+CONVERSACIONES ANTERIORES (v4.6)
+═══════════════════════════════════════════════════════
+  • Al abrir una conversación del historial puedes seguir escribiendo en ella.
+  • Editar: debajo de cada mensaje tuyo. Guarda el texto nuevo, borra lo que
+    venía después y el asistente vuelve a responder. (Enter guarda, Esc cancela.)
+  • Borrar desde aquí: quita ese mensaje y los siguientes.
+  • Renombrar y Borrar: en cada conversación de la lista.
+
+═══════════════════════════════════════════════════════
+INICIO DE SESIÓN
+═══════════════════════════════════════════════════════
+  • Correo y contraseña: hay que confirmar el correo antes de entrar.
+  • Google: en web, Android e iPhone.
+  • Apple: solo en la app de iPhone (Apple lo exige si ofreces Google).
+  • Recuperar contraseña, reenviar confirmación, mostrar/ocultar contraseña,
+    aviso de Bloq Mayús, sugerencia de correo mal escrito (gmial.com → gmail.com).
+  • Las reglas de Firestore bloquean cuentas sin correo confirmado.
+
+═══════════════════════════════════════════════════════
+ANDROID E iOS (resumen — la guía completa tiene cada clic)
+═══════════════════════════════════════════════════════
+  La app web (</>) da la configuración de las tres plataformas. Las apps
+  Android e iOS también se registran en Firebase, solo para Google/Apple.
+
+  Gratis, hoy:   publica la web y en el celular "Agregar a pantalla de inicio".
+  Google Play:   google-services.json en nativo/android → npm install → npx cap add android
+                 → npm run iconos → npm run android → Android Studio: Build → Generate
+                 Signed Bundle (.aab) → Play Console ($25 USD una vez).
+  App Store:     GoogleService-Info.plist en nativo/ios → Apple Developer ($99 USD/año)
+                 → Mac con Xcode 26+ (npm run ios)  o  Codemagic
+                 (codemagic.yaml, 500 min gratis/mes) → TestFlight → revisión.
+
+  Cada vez que cambies algo:  firebase deploy  (web, inmediato)
+                              npx cap sync     (apps, y subir nueva versión a las tiendas)
+
+═══════════════════════════════════════════════════════
+LÍMITES GRATIS (plan Spark)
+═══════════════════════════════════════════════════════
+  Firestore: 1 GB guardado; 50,000 lecturas, 20,000 escrituras y
+             20,000 borrados al día.
+             Cada pregunta usa ~5 escrituras → ~4,000 preguntas al día.
+             Lecturas: ~1 por pregunta + 2 al abrir la app (memoria y vocabulario).
+  Login:     hasta 50,000 usuarios activos al mes (correo/contraseña).
+  Hosting:   10 GB guardados, 360 MB de descarga al día.
+             Primera visita ≈ 0.2–0.9 MB (las imágenes quedan en caché 7 días).
+  Si se pasa un límite NO te cobra: ese servicio se detiene hasta que se
+  reinicia la cuota.
+
+═══════════════════════════════════════════════════════
+QUÉ GUARDA LA BASE DE DATOS
+═══════════════════════════════════════════════════════
+  usuarios/{uid}                                   nombre, correo, total de preguntas
+  usuarios/{uid}/conversaciones/{id}               título y fechas
+  usuarios/{uid}/conversaciones/{id}/mensajes/{id} pregunta/respuesta, tema, crisis, valoración
+  usuarios/{uid}/memoria/resumen                   lo que aprendió de la persona: temas, apodo, estilo,
+                                                   qué le sirvió, perfil de estrategias, palabras propias
+  usuarios/{uid}/perfil/sensorial                  sensibilidad por sentido (0–4), detonantes conocidos,
+                                                   qué le calma, qué evita, notas, baja estimulación
+  usuarios/{uid}/registros/{id}                    situaciones: fecha, lugar, actividad, detonantes,
+                                                   ruido, iluminación, intensidad antes/después, estrategia
+  aprendizaje5/{tema}                              suma y total de valoraciones por respuesta (anónimo)
+  vocabulario/global                               palabras aprendidas → tema, con contador (anónimo)
+  sugerencias/{id}                                 mensajes no entendidos (anónimos; solo el panel los lee)
+  admins/{uid}                                     quién puede abrir el panel (lo creas tú en la consola)
+
+  Las contraseñas NO están en Firestore: las maneja Firebase Authentication.
+  Puedes ver y administrar todo en la consola de Firebase.
+
+═══════════════════════════════════════════════════════
+FUNCIONES DISPONIBLES (window.NeuroCalma, para futuras pantallas)
+═══════════════════════════════════════════════════════
+  registrar(nombre, email, password)    entrar(email, password)    salir()
+  recuperarPassword(email)              cambiarNombre(nombre)
+  cambiarPassword(actual, nueva)        eliminarCuenta(password)
+  preguntar(pregunta, conversacionId?)  valorar(conversacionId, mensajeId, 1-10)
+  opinar(conversacionId, mensajeId, true/false)   ← botones «Me sirvió / No me sirvió»
+  memoria()   olvidarMemoria()          admin.* (solo para el panel)
+  perfilSensorial()  guardarPerfil(cambios)
+  registros()  guardarRegistro(r, id?)  borrarRegistro(id)
+  patrones()   planPara({ detonantes, lugar })   ← dashboard, recomendaciones y plan
+  escucharConversaciones(cb)            escucharMensajes(conversacionId, cb)
+  mensajes(conversacionId)              renombrar(id, titulo)    borrarConversacion(id)
+
+  La barra de valoración (1-10) del diseño original sigue oculta; en su lugar
+  están los botones «Me sirvió / No me sirvió» debajo de cada respuesta.
+
+═══════════════════════════════════════════════════════
+PRUEBAS (opcional)
+═══════════════════════════════════════════════════════
+  npm install
+  npm test               ← motor de IA, memoria y comprensión (78 pruebas, 454 frases)
+  npm run test:reglas    ← reglas de seguridad en el emulador (requiere Java 21)
+
+═══════════════════════════════════════════════════════
+BUENAS PRÁCTICAS
+═══════════════════════════════════════════════════════
+  • Respaldos: el plan gratis no incluye exportación automática de Firestore.
+    Si los datos se vuelven importantes, considera el plan Blaze solo para
+    programar exportaciones (cuesta centavos), o pídeme un script de respaldo.
+  • (Opcional) App Check con reCAPTCHA: evita que bots usen tu proyecto.
+  • Alertas de presupuesto no aplican en Spark porque nunca cobra.
+
+═══════════════════════════════════════════════════════
+   NeuroCalma v5.1 — Web · Android · iOS
+═══════════════════════════════════════════════════════
+
+CAMBIOS 5.6.1 (interfaz en celular y navegador del celular)
+  - Chat: el panel lateral ahora es un cajón que se abre con el botón del encabezado y se cierra al tocar fuera,
+    con Escape o al elegir una conversación. El encabezado ocupa una sola fila y el chat usa toda la altura
+    visible del navegador (100dvh), así el cuadro de texto ya no queda tapado por la barra del navegador.
+  - Mi espacio: botones del encabezado en cuadrícula 2×2, pestañas en una sola fila deslizable,
+    «Mis registros» como tarjetas, escalas 1–10 y niveles del perfil en cuadrícula.
+  - Respuesta mejorada: js/firebase-config.js ya trae la dirección de la API
+    (https://neurocalma-api.neurocalma-tec.workers.dev); estaba vacía y por eso «Mejorada» salía desactivada.
+    Si no está disponible, al tocarla aparece un aviso que explica por qué (antes solo había un texto al pasar el mouse).
+  - La versión de escritorio no cambia. Caché del service worker: neurocalma-v5.6.1.

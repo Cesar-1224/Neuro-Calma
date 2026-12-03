@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>NeuroCalma · Panel de aprendizaje</title>
+<link rel="icon" href="icons/favicon-64.png">
+<style>
+:root{--pri:#012059;--acc:#2f6fd6;--bg:#f4f6fa;--card:#fff;--text:#14213d;--muted:#5b6b85;--line:#dfe5ef;--ok:#1d7a4a;--mal:#b3261e;--suave:#eef3fb}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1626;--card:#16243b;--text:#e7eefb;--muted:#9fb0cc;--line:#2b3d59;--suave:#1b2c47;--acc:#7fb0ff;--pri:#9ec5ff;--ok:#6fd39c;--mal:#ff8f86}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#012059;color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 14px calc(16px + env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:1.05rem;margin:0;font-weight:650}
+header .yo{margin-left:auto;font-size:.85rem;opacity:.85}
+header button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:5px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+main{max-width:1080px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:1rem;margin:0 0 4px}
+p.ayuda{color:var(--muted);margin:0 0 12px;font-size:.88rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--suave);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.82rem}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+nav.tabs button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:#012059;color:#fff;border-color:#012059}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+button.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+button.btn.pri{background:#012059;color:#fff;border-color:#012059}
+button.btn:disabled{opacity:.5;cursor:default}
+select,input[type=text],input[type=email],input[type=password]{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:7px 10px;font:inherit;font-size:.88rem;max-width:100%}
+.tabla{width:100%;border-collapse:collapse;font-size:.86rem}
+.tabla th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:6px}
+.tabla td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:top}
+.tabla td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.etq{display:inline-block;background:var(--suave);border-radius:6px;padding:1px 7px;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.bien{color:var(--ok);font-weight:600}.mal{color:var(--mal);font-weight:600}
+.texto{white-space:pre-wrap;max-height:4.8em;overflow:hidden}
+.envoltura{overflow-x:auto}
+.vacio{color:var(--muted);padding:12px 0}
+.aviso{background:var(--suave);border-radius:10px;padding:12px;font-size:.9rem}
+code{background:var(--suave);padding:1px 6px;border-radius:6px;word-break:break-all}
+form.acceso{display:grid;gap:8px;max-width:340px}
+@media (max-width:640px){.tabla .opc{display:none}}
+.prueba{display:flex;gap:8px;flex-wrap:wrap}.prueba input{flex:1;min-width:200px}
+.charla{display:grid;gap:10px;margin-top:12px}
+.burbuja{border:1px solid var(--line);border-radius:10px;padding:10px 12px;white-space:pre-wrap;font-size:.9rem}
+.burbuja.yo{background:var(--suave);justify-self:end;max-width:85%}
+.razon{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.8rem;white-space:normal}
+</style>
+</head>
+<body>
+<header>
+  <h1>NeuroCalma · Panel de aprendizaje</h1>
+  <span class="yo" id="yo"></span>
+  <button id="salir" hidden>Salir</button>
+</header>
+<main>
+  <section class="card" id="vistaCargando"><p class="vacio">Cargando…</p></section>
+
+  <section class="card" id="vistaAcceso" hidden>
+    <h2>Entrar</h2>
+    <p class="ayuda">Usa la misma cuenta con la que administras NeuroCalma.</p>
+    <div class="fila"><button class="btn pri" id="btnGoogle" type="button">Continuar con Google</button></div>
+    <form class="acceso" id="formAcceso">
+      <input type="email" id="email" placeholder="Correo" autocomplete="email" required>
+      <input type="password" id="password" placeholder="Contraseña" autocomplete="current-password" required>
+      <button class="btn" type="submit">Entrar con correo</button>
+      <p class="ayuda" id="errAcceso" role="alert"></p>
+    </form>
+  </section>
+
+  <section class="card" id="vistaNoAdmin" hidden>
+    <h2>Esta cuenta todavía no es administradora</h2>
+    <div class="aviso">
+      Para darle acceso: en la consola de Firebase → Firestore → base de datos <b>default</b> → «Iniciar colección» →
+      ID de colección <code>admins</code> → ID de documento <code id="uid"></code> (tu identificador) → agrega un campo cualquiera,
+      por ejemplo <code>nombre</code> = tu nombre → Guardar. Luego recarga esta página.
+    </div>
+  </section>
+
+  <div id="vistaPanel" hidden>
+    <section class="card">
+      <div class="kpis">
+        <div class="kpi"><b id="kSug">—</b><span>preguntas sin respuesta</span></div>
+        <div class="kpi"><b id="kVal">—</b><span>valoraciones recibidas</span></div>
+        <div class="kpi"><b id="kTemas">—</b><span>temas con valoraciones</span></div>
+        <div class="kpi"><b id="kVoc">—</b><span>palabras aprendidas (activas)</span></div>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="tabSug">Sin respuesta</button>
+      <button role="tab" aria-selected="false" data-tab="tabResp">Respuestas</button>
+      <button role="tab" aria-selected="false" data-tab="tabVoc">Vocabulario</button>
+      <button role="tab" aria-selected="false" data-tab="tabProbar">Probar el motor</button>
+      <button role="tab" aria-selected="false" data-tab="tabCom">Comentarios beta</button>
+    </nav>
+
+    <section class="card" id="tabSug">
+      <h2>Preguntas que el asistente no entendió</h2>
+      <p class="ayuda">Se guardan sin datos de quién las escribió. Agrúpalas, agrega palabras clave o temas en <code>base_conocimiento.json</code>
+        (o en los archivos de contenido), publica y bórralas de aquí. «El motor hoy diría» muestra qué entiende la versión actual.</p>
+      <div class="fila">
+        <button class="btn" id="copiarSug" type="button">Copiar todas</button>
+        <button class="btn" id="borrarSug" type="button" disabled>Borrar seleccionadas</button>
+        <label><input type="checkbox" id="todasSug"> Seleccionar todas</label>
+      </div>
+      <div class="envoltura"><table class="tabla"><thead><tr><th></th><th>Mensaje</th><th class="num">Veces</th><th>El motor hoy diría</th><th class="opc">Última vez</th></tr></thead>
+        <tbody id="listaSug"></tbody></table></div>
+    </section>
+
+    <section class="card" id="tabResp" hidden>
+      <h2>Cómo califican las personas cada respuesta</h2>
+      <p class="ayuda">Promedio de 1 a 10 (los botones «me sirvió» cuentan 9 y «no me sirvió» 3; «gracias» cuenta 8). Las respuestas con promedio bajo y varios votos
+        son las primeras candidatas a reescribirse. El motor ya las deja al final por sí solo.</p>
+      <div class="fila">
+        <select id="ordenResp">
+          <option value="peor">Peor valoradas primero</option>
+          <option value="mejor">Mejor valoradas primero</option>
+          <option value="votos">Más votadas</option>
+        </select>
+        <select id="temaResp"><option value="">Todos los temas</option></select>
+        <label><input type="checkbox" id="minVotos" checked> Solo con 2 votos o más</label>
+      </div>
+      <div class="envoltura"><table class="tabla"><thead><tr><th>Tema</th><th>Respuesta</th><th class="opc">Tipo</th><th class="num">Promedio</th><th class="num">Votos</th></tr></thead>
+        <tbody id="listaResp"></tbody></table></div>
+    </section>
+
+    <section class="card" id="tabVoc" hidden>
+      <h2>Palabras que aprendió de las personas</h2>
+      <p class="ayuda">Cuando alguien usa una palabra que el asistente no conocía y luego aclara el tema, la palabra se asocia a ese tema.
+        Se empieza a usar para todas las personas a partir de 3 coincidencias. Si ves una asociación incorrecta, quítala.</p>
+      <div class="envoltura"><table class="tabla"><thead><tr><th>Palabra</th><th>Tema</th><th class="num">Veces</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="listaVoc"></tbody></table></div>
+    </section>
+
+    <section class="card" id="tabCom" hidden>
+      <h2>Comentarios de la beta (usabilidad y accesibilidad)</h2>
+      <p class="ayuda">Lo que escriben las personas con «Comentarios de la beta». Sin nombre ni correo; con la pantalla, el dispositivo y sus preferencias visuales
+        para poder reproducirlo. Exporta a CSV para el registro de pruebas (docs/pruebas-usabilidad-accesibilidad.md).</p>
+      <div class="envoltura"><table class="tabla"><thead><tr><th>Área</th><th class="num">Comentarios</th><th class="num">Facilidad promedio (1–5)</th></tr></thead>
+        <tbody id="resumenCom"></tbody></table></div>
+      <div class="fila" style="margin:12px 0">
+        <label for="filtroCom">Área</label><select id="filtroCom"><option value="">Todas</option></select>
+        <button class="btn" id="csvCom" type="button">Descargar CSV</button>
+        <button class="btn" id="borrarCom" type="button" disabled>Borrar seleccionados</button>
+      </div>
+      <div class="envoltura"><table class="tabla"><thead><tr><th></th><th>Fecha</th><th>Área</th><th class="num">Facilidad</th><th>Comentario</th><th class="opc">Pantalla y dispositivo</th><th class="opc">Preferencias</th></tr></thead>
+        <tbody id="listaCom"></tbody></table></div>
+    </section>
+
+    <section class="card" id="tabProbar" hidden>
+      <h2>Probar el motor y ver su razonamiento</h2>
+      <p class="ayuda">Escribe como lo haría una persona. Se muestra la respuesta y por qué la eligió (intención, tema, causa, tiempo, estrategia).
+        Esta prueba no guarda nada ni cuenta para el aprendizaje.</p>
+      <form class="prueba" id="formProbar">
+        <input id="txtProbar" placeholder="Ej.: estoy triste porque mañana tengo examen" autocomplete="off" required>
+        <button class="btn pri" type="submit">Enviar</button>
+        <button class="btn" type="button" id="reiniciarProbar">Nueva plática</button>
+      </form>
+      <div class="charla" id="charlaProbar"></div>
+    </section>
+  </div>
+</main>
+<script src="js/movil.js"></script>
+<script type="module" src="js/neurocalma-firebase.js"></script>
+<script type="module" src="js/panel.js"></script>
+</body>
+</html>

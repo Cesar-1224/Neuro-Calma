@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="calma" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/atajo_calma" android:shortcutLongLabel="@string/atajo_calma_largo">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.neurocalma.app" android:targetClass="com.neurocalma.app.MainActivity" android:data="neurocalma://abrir/calma.html" />
+  </shortcut>
+  <shortcut android:shortcutId="registrar" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/atajo_registrar" android:shortcutLongLabel="@string/atajo_registrar_largo">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.neurocalma.app" android:targetClass="com.neurocalma.app.MainActivity" android:data="neurocalma://abrir/mi-espacio.html#registrar" />
+  </shortcut>
+  <shortcut android:shortcutId="patrones" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/atajo_patrones" android:shortcutLongLabel="@string/atajo_patrones_largo">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="com.neurocalma.app" android:targetClass="com.neurocalma.app.MainActivity" android:data="neurocalma://abrir/mi-espacio.html" />
+  </shortcut>
+</shortcuts>

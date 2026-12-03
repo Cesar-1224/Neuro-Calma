@@ -1,0 +1,2823 @@
+[
+{
+"frase": "me molesta muchisimo el ruido de la oficina",
+"temas": [
+"ruido_oficina"
+]
+},
+{
+"frase": "mis vecinos ponen la musica a todo volumen y no aguanto",
+"temas": [
+"ruido_oficina"
+]
+},
+{
+"frase": "no soporto los sonidos fuertes",
+"temas": [
+"ruido_oficina"
+]
+},
+{
+"frase": "en el salon todos gritan y me duele la cabeza",
+"temas": [
+"ruido_oficina"
+]
+},
+{
+"frase": "el sonido de la gente masticando me desespera",
+"temas": [
+"ruido_oficina"
+]
+},
+{
+"frase": "hay un zumbido que no me deja en paz",
+"temas": [
+"ruido_oficina"
+]
+},
+{
+"frase": "como bloqueo el ruido para estudiar",
+"temas": [
+"ruido_oficina",
+"concentracion_mejorar"
+]
+},
+{
+"frase": "las luces de la escuela me lastiman los ojos",
+"temas": [
+"luz_fluorescente"
+]
+},
+{
+"frase": "la luz blanca me da dolor de cabeza",
+"temas": [
+"luz_fluorescente"
+]
+},
+{
+"frase": "el sol me deslumbra mucho",
+"temas": [
+"luz_fluorescente"
+]
+},
+{
+"frase": "me molesta la luz del celular en la noche",
+"temas": [
+"luz_fluorescente",
+"pantallas_digital"
+]
+},
+{
+"frase": "las lamparas parpadean y me marean",
+"temas": [
+"luz_fluorescente"
+]
+},
+{
+"frase": "la ropa me pica y no aguanto las etiquetas",
+"temas": [
+"texturas_sensibles"
+]
+},
+{
+"frase": "no soporto las costuras de los calcetines",
+"temas": [
+"texturas_sensibles"
+]
+},
+{
+"frase": "hay telas que me dan escalofrios al tocarlas",
+"temas": [
+"texturas_sensibles"
+]
+},
+{
+"frase": "el uniforme me raspa",
+"temas": [
+"texturas_sensibles"
+]
+},
+{
+"frase": "enseñame a respirar",
+"temas": [
+"tecnicas_respiracion"
+]
+},
+{
+"frase": "necesito un ejercicio de respiracion",
+"temas": [
+"tecnicas_respiracion"
+]
+},
+{
+"frase": "siento que me ahogo",
+"temas": [
+"tecnicas_respiracion",
+"panico"
+]
+},
+{
+"frase": "como respiro para calmarme",
+"temas": [
+"tecnicas_respiracion"
+]
+},
+{
+"frase": "guiame con una respiracion",
+"temas": [
+"tecnicas_respiracion"
+]
+},
+{
+"frase": "quiero meditar pero no se como",
+"temas": [
+"mindfulness_regulacion"
+]
+},
+{
+"frase": "dame un ejercicio de grounding",
+"temas": [
+"mindfulness_regulacion"
+]
+},
+{
+"frase": "como me conecto con el presente",
+"temas": [
+"mindfulness_regulacion"
+]
+},
+{
+"frase": "quiero un momento de atencion plena",
+"temas": [
+"mindfulness_regulacion"
+]
+},
+{
+"frase": "ayudame a tranquilizarme",
+"temas": [
+"mindfulness_regulacion",
+"tecnicas_respiracion",
+"ansiedad_general"
+]
+},
+{
+"frase": "no me puedo concentrar en nada",
+"temas": [
+"concentracion_mejorar"
+]
+},
+{
+"frase": "me distraigo con todo cuando estudio",
+"temas": [
+"concentracion_mejorar"
+]
+},
+{
+"frase": "tengo tdah y no logro enfocarme",
+"temas": [
+"concentracion_mejorar",
+"neurodiversidad"
+]
+},
+{
+"frase": "leo y leo y no se me queda nada",
+"temas": [
+"concentracion_mejorar"
+]
+},
+{
+"frase": "como le hago para enfocarme en la tarea",
+"temas": [
+"concentracion_mejorar"
+]
+},
+{
+"frase": "no se controlar mis emociones",
+"temas": [
+"emociones_regulacion"
+]
+},
+{
+"frase": "siento todo muy intenso",
+"temas": [
+"emociones_regulacion"
+]
+},
+{
+"frase": "mis emociones cambian muy rapido",
+"temas": [
+"emociones_regulacion"
+]
+},
+{
+"frase": "como regulo lo que siento",
+"temas": [
+"emociones_regulacion"
+]
+},
+{
+"frase": "creo que soy autista",
+"temas": [
+"neurodiversidad"
+]
+},
+{
+"frase": "que es la neurodivergencia",
+"temas": [
+"neurodiversidad"
+]
+},
+{
+"frase": "me diagnosticaron autismo y no se que pensar",
+"temas": [
+"neurodiversidad"
+]
+},
+{
+"frase": "tengo asperger",
+"temas": [
+"neurodiversidad"
+]
+},
+{
+"frase": "por que mi cerebro funciona diferente",
+"temas": [
+"neurodiversidad"
+]
+},
+{
+"frase": "no puedo dormir",
+"temas": [
+"dormir_mejor"
+]
+},
+{
+"frase": "me despierto a las 3 de la mañana y ya no me duermo",
+"temas": [
+"dormir_mejor"
+]
+},
+{
+"frase": "tengo insomnio",
+"temas": [
+"dormir_mejor"
+]
+},
+{
+"frase": "tengo pesadillas todas las noches",
+"temas": [
+"dormir_mejor"
+]
+},
+{
+"frase": "me cuesta mucho conciliar el sueño",
+"temas": [
+"dormir_mejor"
+]
+},
+{
+"frase": "no he dormido nada",
+"temas": [
+"dormir_mejor"
+]
+},
+{
+"frase": "como me cuido mejor",
+"temas": [
+"aceptacion_autocuidado"
+]
+},
+{
+"frase": "no me doy tiempo para mi",
+"temas": [
+"aceptacion_autocuidado"
+]
+},
+{
+"frase": "quiero aprender a quererme y cuidarme",
+"temas": [
+"aceptacion_autocuidado",
+"autoestima"
+]
+},
+{
+"frase": "estoy saturado de estimulos",
+"temas": [
+"sobrecarga_sensorial"
+]
+},
+{
+"frase": "todo me molesta, la luz, el ruido, la gente",
+"temas": [
+"sobrecarga_sensorial"
+]
+},
+{
+"frase": "estoy sobreestimulada",
+"temas": [
+"sobrecarga_sensorial"
+]
+},
+{
+"frase": "siento que es demasiado todo a la vez",
+"temas": [
+"sobrecarga_sensorial"
+]
+},
+{
+"frase": "estoy muy abrumado",
+"temas": [
+"sobrecarga_sensorial",
+"estres"
+]
+},
+{
+"frase": "tuve un meltdown en el super",
+"temas": [
+"meltdown"
+]
+},
+{
+"frase": "exploté y empece a gritar sin control",
+"temas": [
+"meltdown",
+"enojo_frustracion"
+]
+},
+{
+"frase": "perdi el control y llore y grite",
+"temas": [
+"meltdown"
+]
+},
+{
+"frase": "que hago despues de una crisis sensorial",
+"temas": [
+"meltdown",
+"sobrecarga_sensorial"
+]
+},
+{
+"frase": "estoy teniendo un colapso",
+"temas": [
+"meltdown",
+"sobrecarga_sensorial"
+]
+},
+{
+"frase": "me bloqueo y no puedo hablar",
+"temas": [
+"shutdown"
+]
+},
+{
+"frase": "me quedo en blanco y me apago",
+"temas": [
+"shutdown"
+]
+},
+{
+"frase": "me desconecto de todo y no puedo responder",
+"temas": [
+"shutdown"
+]
+},
+{
+"frase": "se me van las palabras cuando me saturo",
+"temas": [
+"shutdown"
+]
+},
+{
+"frase": "estoy quemado del trabajo",
+"temas": [
+"burnout"
+]
+},
+{
+"frase": "ya no tengo energia para nada",
+"temas": [
+"burnout",
+"aburrimiento_motivacion"
+]
+},
+{
+"frase": "estoy agotada de fingir que soy normal",
+"temas": [
+"burnout"
+]
+},
+{
+"frase": "llevo meses exhausto",
+"temas": [
+"burnout"
+]
+},
+{
+"frase": "tengo burnout",
+"temas": [
+"burnout"
+]
+},
+{
+"frase": "los perfumes me marean",
+"temas": [
+"olores"
+]
+},
+{
+"frase": "no soporto el olor a cloro",
+"temas": [
+"olores"
+]
+},
+{
+"frase": "huele horrible en el camion",
+"temas": [
+"olores",
+"transporte_publico"
+]
+},
+{
+"frase": "el olor de la comida me da nauseas",
+"temas": [
+"olores",
+"comida_sensorial"
+]
+},
+{
+"frase": "tengo mucho calor y me pongo de malas",
+"temas": [
+"temperatura"
+]
+},
+{
+"frase": "el aire acondicionado me congela",
+"temas": [
+"temperatura"
+]
+},
+{
+"frase": "no tolero el frio",
+"temas": [
+"temperatura"
+]
+},
+{
+"frase": "me sofoco con el calor de tijuana",
+"temas": [
+"temperatura"
+]
+},
+{
+"frase": "no me gusta estar con mucha gente",
+"temas": [
+"multitudes_eventos"
+]
+},
+{
+"frase": "voy a un concierto y me da miedo saturarme",
+"temas": [
+"multitudes_eventos"
+]
+},
+{
+"frase": "el centro comercial me abruma",
+"temas": [
+"multitudes_eventos"
+]
+},
+{
+"frase": "tengo una boda el sabado y no quiero ir por tanta gente",
+"temas": [
+"multitudes_eventos",
+"celebraciones"
+]
+},
+{
+"frase": "el metro en hora pico es horrible",
+"temas": [
+"transporte_publico"
+]
+},
+{
+"frase": "me estresa ir en camion",
+"temas": [
+"transporte_publico"
+]
+},
+{
+"frase": "en el trafico me desespero",
+"temas": [
+"transporte_publico"
+]
+},
+{
+"frase": "el uber iba con la musica muy fuerte",
+"temas": [
+"transporte_publico",
+"ruido_oficina"
+]
+},
+{
+"frase": "que puedo llevar en mi mochila para calmarme",
+"temas": [
+"kit_sensorial"
+]
+},
+{
+"frase": "quiero armar un kit sensorial",
+"temas": [
+"kit_sensorial"
+]
+},
+{
+"frase": "recomiendame un fidget",
+"temas": [
+"kit_sensorial",
+"stimming"
+]
+},
+{
+"frase": "muevo mucho las manos cuando estoy nervioso",
+"temas": [
+"stimming"
+]
+},
+{
+"frase": "me balanceo y la gente se me queda viendo",
+"temas": [
+"stimming"
+]
+},
+{
+"frase": "esta mal hacer stimming",
+"temas": [
+"stimming"
+]
+},
+{
+"frase": "hay texturas de comida que no tolero",
+"temas": [
+"comida_sensorial"
+]
+},
+{
+"frase": "solo como pocas cosas porque lo demas me da asco",
+"temas": [
+"comida_sensorial"
+]
+},
+{
+"frase": "no soporto lo viscoso al comer",
+"temas": [
+"comida_sensorial"
+]
+},
+{
+"frase": "paso horas en tiktok y me siento peor",
+"temas": [
+"pantallas_digital"
+]
+},
+{
+"frase": "no puedo dejar el celular",
+"temas": [
+"pantallas_digital"
+]
+},
+{
+"frase": "las notificaciones me estresan",
+"temas": [
+"pantallas_digital"
+]
+},
+{
+"frase": "las redes sociales me hacen sentir mal",
+"temas": [
+"pantallas_digital"
+]
+},
+{
+"frase": "me da mucho miedo ir al dentista",
+"temas": [
+"citas_medicas"
+]
+},
+{
+"frase": "tengo cita con el doctor y me pongo nerviosa",
+"temas": [
+"citas_medicas"
+]
+},
+{
+"frase": "me van a sacar sangre",
+"temas": [
+"citas_medicas"
+]
+},
+{
+"frase": "se me olvida comer",
+"temas": [
+"interocepcion"
+]
+},
+{
+"frase": "no me doy cuenta cuando tengo hambre",
+"temas": [
+"interocepcion"
+]
+},
+{
+"frase": "nunca se si tengo sed",
+"temas": [
+"interocepcion"
+]
+},
+{
+"frase": "necesito recargar pila",
+"temas": [
+"descanso_sensorial"
+]
+},
+{
+"frase": "quiero estar a solas un rato",
+"temas": [
+"descanso_sensorial"
+]
+},
+{
+"frase": "como descanso de verdad",
+"temas": [
+"descanso_sensorial"
+]
+},
+{
+"frase": "en la escuela me va mal",
+"temas": [
+"escuela"
+]
+},
+{
+"frase": "mi maestra no me entiende",
+"temas": [
+"escuela",
+"explicar_a_otros"
+]
+},
+{
+"frase": "la universidad me tiene harto",
+"temas": [
+"escuela",
+"enojo_frustracion"
+]
+},
+{
+"frase": "tengo muchas tareas",
+"temas": [
+"escuela",
+"funciones_ejecutivas",
+"estres"
+]
+},
+{
+"frase": "mi jefe me presiona mucho",
+"temas": [
+"trabajo_acomodaciones",
+"estres"
+]
+},
+{
+"frase": "puedo pedir ajustes en mi trabajo",
+"temas": [
+"trabajo_acomodaciones"
+]
+},
+{
+"frase": "las juntas me agotan",
+"temas": [
+"trabajo_acomodaciones",
+"burnout"
+]
+},
+{
+"frase": "no me gusta mi chamba",
+"temas": [
+"trabajo_acomodaciones"
+]
+},
+{
+"frase": "me da pena hablar con gente nueva",
+"temas": [
+"ansiedad_social"
+]
+},
+{
+"frase": "no se que decir en una conversacion",
+"temas": [
+"ansiedad_social"
+]
+},
+{
+"frase": "odio hacer llamadas por telefono",
+"temas": [
+"ansiedad_social"
+]
+},
+{
+"frase": "me cuesta hacer amigos",
+"temas": [
+"ansiedad_social",
+"soledad"
+]
+},
+{
+"frase": "me cambiaron los planes y me puse mal",
+"temas": [
+"cambios_rutina"
+]
+},
+{
+"frase": "no me gustan los cambios",
+"temas": [
+"cambios_rutina"
+]
+},
+{
+"frase": "me voy a mudar y estoy nervioso",
+"temas": [
+"cambios_rutina"
+]
+},
+{
+"frase": "cancelaron la clase y se me desacomodo todo el dia",
+"temas": [
+"cambios_rutina"
+]
+},
+{
+"frase": "me clavo tanto en algo que pierdo la nocion del tiempo",
+"temas": [
+"hiperfoco"
+]
+},
+{
+"frase": "se me pasan las horas con mi interes especial",
+"temas": [
+"hiperfoco"
+]
+},
+{
+"frase": "no se por donde empezar con mis pendientes",
+"temas": [
+"funciones_ejecutivas"
+]
+},
+{
+"frase": "se me olvida todo",
+"temas": [
+"funciones_ejecutivas"
+]
+},
+{
+"frase": "siempre llego tarde",
+"temas": [
+"funciones_ejecutivas"
+]
+},
+{
+"frase": "procrastino todo",
+"temas": [
+"funciones_ejecutivas",
+"concentracion_mejorar"
+]
+},
+{
+"frase": "dejo todo para el ultimo momento",
+"temas": [
+"funciones_ejecutivas"
+]
+},
+{
+"frase": "como me organizo mejor",
+"temas": [
+"funciones_ejecutivas"
+]
+},
+{
+"frase": "tengo mucha ansiedad",
+"temas": [
+"ansiedad_general"
+]
+},
+{
+"frase": "estoy muy nervioso y no se por que",
+"temas": [
+"ansiedad_general"
+]
+},
+{
+"frase": "tengo ansiedad todo el tiempo",
+"temas": [
+"ansiedad_general"
+]
+},
+{
+"frase": "tengo un nudo en el estomago",
+"temas": [
+"ansiedad_general"
+]
+},
+{
+"frase": "me preocupa todo",
+"temas": [
+"ansiedad_general",
+"sobrepensar"
+]
+},
+{
+"frase": "ando bien ansioso",
+"temas": [
+"ansiedad_general"
+]
+},
+{
+"frase": "tengo ansieda",
+"temas": [
+"ansiedad_general"
+]
+},
+{
+"frase": "siento que me voy a morir, el corazon me late rapidisimo",
+"temas": [
+"panico"
+]
+},
+{
+"frase": "creo que estoy teniendo un ataque de panico",
+"temas": [
+"panico"
+]
+},
+{
+"frase": "me falta el aire y me tiemblan las manos",
+"temas": [
+"panico"
+]
+},
+{
+"frase": "tengo taquicardia y miedo",
+"temas": [
+"panico"
+]
+},
+{
+"frase": "como le explico a mi familia lo que me pasa",
+"temas": [
+"explicar_a_otros"
+]
+},
+{
+"frase": "me dicen que soy exagerada",
+"temas": [
+"explicar_a_otros"
+]
+},
+{
+"frase": "mi mama no me cree",
+"temas": [
+"explicar_a_otros",
+"conflictos_familia"
+]
+},
+{
+"frase": "me pelee con mi novio",
+"temas": [
+"relaciones"
+]
+},
+{
+"frase": "mi pareja no me entiende",
+"temas": [
+"relaciones",
+"explicar_a_otros"
+]
+},
+{
+"frase": "tengo problemas con mi mejor amiga",
+"temas": [
+"relaciones"
+]
+},
+{
+"frase": "terminé con mi novia",
+"temas": [
+"relaciones",
+"tristeza"
+]
+},
+{
+"frase": "me siento muy solo",
+"temas": [
+"soledad"
+]
+},
+{
+"frase": "no tengo amigos",
+"temas": [
+"soledad"
+]
+},
+{
+"frase": "nadie me habla en el trabajo",
+"temas": [
+"soledad"
+]
+},
+{
+"frase": "siento que nadie me entiende",
+"temas": [
+"soledad"
+]
+},
+{
+"frase": "que ejercicio me ayuda a calmarme",
+"temas": [
+"movimiento_ejercicio"
+]
+},
+{
+"frase": "quiero empezar a hacer yoga",
+"temas": [
+"movimiento_ejercicio"
+]
+},
+{
+"frase": "salir a caminar me sirve",
+"temas": [
+"movimiento_ejercicio"
+]
+},
+{
+"frase": "voy a viajar en avion y me da ansiedad",
+"temas": [
+"viajes"
+]
+},
+{
+"frase": "me estresa el aeropuerto",
+"temas": [
+"viajes"
+]
+},
+{
+"frase": "como preparo unas vacaciones tranquilas",
+"temas": [
+"viajes"
+]
+},
+{
+"frase": "se viene navidad y la familia me abruma",
+"temas": [
+"celebraciones"
+]
+},
+{
+"frase": "los cohetes de año nuevo me asustan",
+"temas": [
+"celebraciones"
+]
+},
+{
+"frase": "mi cumpleaños me estresa",
+"temas": [
+"celebraciones"
+]
+},
+{
+"frase": "quiero ir al psicologo",
+"temas": [
+"buscar_ayuda"
+]
+},
+{
+"frase": "donde busco terapia barata",
+"temas": [
+"buscar_ayuda"
+]
+},
+{
+"frase": "necesito ayuda profesional",
+"temas": [
+"buscar_ayuda"
+]
+},
+{
+"frase": "como se si necesito un psiquiatra",
+"temas": [
+"buscar_ayuda"
+]
+},
+{
+"frase": "que musica me ayuda a relajarme",
+"temas": [
+"musica_regulacion"
+]
+},
+{
+"frase": "recomiendame sonidos para dormir",
+"temas": [
+"musica_regulacion",
+"dormir_mejor"
+]
+},
+{
+"frase": "escuchar ruido blanco funciona",
+"temas": [
+"musica_regulacion"
+]
+},
+{
+"frase": "hoy me siento muy feliz",
+"temas": [
+"emociones_positivas"
+]
+},
+{
+"frase": "me fue super bien en el examen",
+"temas": [
+"emociones_positivas"
+]
+},
+{
+"frase": "estoy contenta",
+"temas": [
+"emociones_positivas"
+]
+},
+{
+"frase": "lo logré!",
+"temas": [
+"emociones_positivas"
+]
+},
+{
+"frase": "me siento chido hoy",
+"temas": [
+"emociones_positivas"
+]
+},
+{
+"frase": "estoy triste",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "tengo ganas de llorar",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "ando agüitado",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "me siento vacia",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "ando bien bajoneado",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "estoy deprimido",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "me siento de la chingada",
+"temas": [
+"tristeza",
+"validacion_emocional"
+]
+},
+{
+"frase": "estoy muy enojado",
+"temas": [
+"enojo_frustracion"
+]
+},
+{
+"frase": "me da mucho coraje",
+"temas": [
+"enojo_frustracion"
+]
+},
+{
+"frase": "estoy encabronada",
+"temas": [
+"enojo_frustracion"
+]
+},
+{
+"frase": "estoy harto de todo",
+"temas": [
+"enojo_frustracion",
+"burnout"
+]
+},
+{
+"frase": "me frustra no poder hacerlo",
+"temas": [
+"enojo_frustracion"
+]
+},
+{
+"frase": "siento que no valgo nada",
+"temas": [
+"autoestima"
+]
+},
+{
+"frase": "me comparo con todos",
+"temas": [
+"autoestima"
+]
+},
+{
+"frase": "soy un desastre",
+"temas": [
+"autoestima"
+]
+},
+{
+"frase": "no me gusta como soy",
+"temas": [
+"autoestima"
+]
+},
+{
+"frase": "me siento culpable por lo que dije",
+"temas": [
+"culpa_perfeccionismo"
+]
+},
+{
+"frase": "la regué en el trabajo",
+"temas": [
+"culpa_perfeccionismo"
+]
+},
+{
+"frase": "todo tiene que salir perfecto",
+"temas": [
+"culpa_perfeccionismo"
+]
+},
+{
+"frase": "no dejo de pensar en mi error",
+"temas": [
+"culpa_perfeccionismo",
+"sobrepensar"
+]
+},
+{
+"frase": "no tengo ganas de nada",
+"temas": [
+"aburrimiento_motivacion",
+"tristeza"
+]
+},
+{
+"frase": "me da flojera todo",
+"temas": [
+"aburrimiento_motivacion"
+]
+},
+{
+"frase": "estoy aburrido",
+"temas": [
+"aburrimiento_motivacion"
+]
+},
+{
+"frase": "estoy desmotivado",
+"temas": [
+"aburrimiento_motivacion"
+]
+},
+{
+"frase": "me siento mal",
+"temas": [
+"validacion_emocional"
+]
+},
+{
+"frase": "no se que siento",
+"temas": [
+"validacion_emocional",
+"emociones_regulacion"
+]
+},
+{
+"frase": "me siento raro",
+"temas": [
+"validacion_emocional"
+]
+},
+{
+"frase": "estoy muy estresado",
+"temas": [
+"estres"
+]
+},
+{
+"frase": "tengo mucho estres",
+"temas": [
+"estres"
+]
+},
+{
+"frase": "estoy estresada con todo lo que tengo que hacer",
+"temas": [
+"estres",
+"funciones_ejecutivas"
+]
+},
+{
+"frase": "siento mucha presion",
+"temas": [
+"estres"
+]
+},
+{
+"frase": "estoy bajo mucha presion en el trabajo",
+"temas": [
+"estres",
+"trabajo_acomodaciones"
+]
+},
+{
+"frase": "estoy hasta el gorro de pendientes",
+"temas": [
+"estres",
+"funciones_ejecutivas"
+]
+},
+{
+"frase": "toy estresado",
+"temas": [
+"estres"
+]
+},
+{
+"frase": "no puedo dejar de pensar",
+"temas": [
+"sobrepensar"
+]
+},
+{
+"frase": "le doy muchas vueltas a todo",
+"temas": [
+"sobrepensar"
+]
+},
+{
+"frase": "mi mente no se calla",
+"temas": [
+"sobrepensar"
+]
+},
+{
+"frase": "pienso demasiado las cosas",
+"temas": [
+"sobrepensar"
+]
+},
+{
+"frase": "tengo pensamientos que se repiten",
+"temas": [
+"sobrepensar"
+]
+},
+{
+"frase": "tengo examen mañana y estoy nerviosisimo",
+"temas": [
+"ansiedad_rendimiento"
+]
+},
+{
+"frase": "tengo que exponer frente a la clase",
+"temas": [
+"ansiedad_rendimiento"
+]
+},
+{
+"frase": "tengo entrevista de trabajo y me da panico",
+"temas": [
+"ansiedad_rendimiento"
+]
+},
+{
+"frase": "me pongo muy nervioso al hablar en publico",
+"temas": [
+"ansiedad_rendimiento"
+]
+},
+{
+"frase": "cualquier critica me duele muchisimo",
+"temas": [
+"sensibilidad_rechazo"
+]
+},
+{
+"frase": "siento que todos me rechazan",
+"temas": [
+"sensibilidad_rechazo"
+]
+},
+{
+"frase": "no me contesto el mensaje y siento que me odia",
+"temas": [
+"sensibilidad_rechazo"
+]
+},
+{
+"frase": "me afecta mucho que me digan que no",
+"temas": [
+"sensibilidad_rechazo"
+]
+},
+{
+"frase": "no me gusta que me abracen",
+"temas": [
+"contacto_fisico"
+]
+},
+{
+"frase": "odio que me toquen sin avisar",
+"temas": [
+"contacto_fisico"
+]
+},
+{
+"frase": "mi familia se enoja porque no saludo de beso",
+"temas": [
+"contacto_fisico"
+]
+},
+{
+"frase": "tengo el cuerpo muy tenso",
+"temas": [
+"tension_corporal"
+]
+},
+{
+"frase": "traigo los hombros contracturados",
+"temas": [
+"tension_corporal"
+]
+},
+{
+"frase": "aprieto la mandibula todo el dia",
+"temas": [
+"tension_corporal"
+]
+},
+{
+"frase": "como relajo los musculos",
+"temas": [
+"tension_corporal"
+]
+},
+{
+"frase": "me peleo mucho con mis papas",
+"temas": [
+"conflictos_familia"
+]
+},
+{
+"frase": "en mi casa siempre hay gritos",
+"temas": [
+"conflictos_familia",
+"ruido_oficina"
+]
+},
+{
+"frase": "mi familia me presiona demasiado",
+"temas": [
+"conflictos_familia"
+]
+},
+{
+"frase": "no me llevo bien con mi hermano",
+"temas": [
+"conflictos_familia"
+]
+},
+{
+"frase": "se murio mi abuelita",
+"temas": [
+"duelo"
+]
+},
+{
+"frase": "perdi a mi perro",
+"temas": [
+"duelo"
+]
+},
+{
+"frase": "extraño mucho a mi papa que fallecio",
+"temas": [
+"duelo"
+]
+},
+{
+"frase": "como supero una perdida",
+"temas": [
+"duelo"
+]
+},
+{
+"frase": "no se que decidir",
+"temas": [
+"toma_decisiones"
+]
+},
+{
+"frase": "me cuesta mucho tomar decisiones",
+"temas": [
+"toma_decisiones"
+]
+},
+{
+"frase": "tengo que elegir entre dos trabajos y me bloqueo",
+"temas": [
+"toma_decisiones"
+]
+},
+{
+"frase": "no se decir que no",
+"temas": [
+"limites_asertividad"
+]
+},
+{
+"frase": "siempre hago lo que los demas quieren",
+"temas": [
+"limites_asertividad"
+]
+},
+{
+"frase": "como pongo limites",
+"temas": [
+"limites_asertividad"
+]
+},
+{
+"frase": "me cuesta pedir lo que necesito",
+"temas": [
+"limites_asertividad"
+]
+},
+{
+"frase": "ya no aguanto el escandalo de la obra de enfrente",
+"temas": [
+"ruido_oficina"
+]
+},
+{
+"frase": "los niños gritan todo el dia en mi casa y me pone mal",
+"temas": [
+"ruido_oficina",
+"conflictos_familia"
+]
+},
+{
+"frase": "se me hace insoportable el ruido del refri",
+"temas": [
+"ruido_oficina"
+]
+},
+{
+"frase": "necesito silencio, hay demasiado ruido aqui",
+"temas": [
+"ruido_oficina",
+"descanso_sensorial"
+]
+},
+{
+"frase": "la pantalla de la compu me cansa la vista",
+"temas": [
+"luz_fluorescente",
+"pantallas_digital"
+]
+},
+{
+"frase": "en mi trabajo las lamparas son blancas y me marean",
+"temas": [
+"luz_fluorescente"
+]
+},
+{
+"frase": "me molestan mucho los reflejos del sol",
+"temas": [
+"luz_fluorescente"
+]
+},
+{
+"frase": "no aguanto la ropa nueva, todo me pica",
+"temas": [
+"texturas_sensibles"
+]
+},
+{
+"frase": "odio la sensacion de los jeans",
+"temas": [
+"texturas_sensibles"
+]
+},
+{
+"frase": "como hago una respiracion para relajarme",
+"temas": [
+"tecnicas_respiracion"
+]
+},
+{
+"frase": "quiero aprender a respirar mejor cuando me pongo nervioso",
+"temas": [
+"tecnicas_respiracion",
+"ansiedad_general"
+]
+},
+{
+"frase": "tienes alguna meditacion corta",
+"temas": [
+"mindfulness_regulacion"
+]
+},
+{
+"frase": "como me concentro si todo me distrae",
+"temas": [
+"concentracion_mejorar"
+]
+},
+{
+"frase": "no logro poner atencion en clase",
+"temas": [
+"concentracion_mejorar",
+"escuela"
+]
+},
+{
+"frase": "tengo un monton de pendientes y no avanzo",
+"temas": [
+"funciones_ejecutivas",
+"estres"
+]
+},
+{
+"frase": "siempre se me olvidan las fechas de entrega",
+"temas": [
+"funciones_ejecutivas"
+]
+},
+{
+"frase": "pospongo todo hasta que es tarde",
+"temas": [
+"funciones_ejecutivas"
+]
+},
+{
+"frase": "llevo tres noches sin dormir bien",
+"temas": [
+"dormir_mejor"
+]
+},
+{
+"frase": "me acuesto y no me puedo dormir por pensar",
+"temas": [
+"dormir_mejor",
+"sobrepensar"
+]
+},
+{
+"frase": "todo el dia me siento con mucha ansiedad",
+"temas": [
+"ansiedad_general"
+]
+},
+{
+"frase": "me late el corazon muy fuerte y siento que me voy a desmayar",
+"temas": [
+"panico"
+]
+},
+{
+"frase": "creo que me esta dando un ataque de ansiedad",
+"temas": [
+"panico",
+"ansiedad_general"
+]
+},
+{
+"frase": "estoy estresadisimo con la escuela",
+"temas": [
+"estres",
+"escuela"
+]
+},
+{
+"frase": "traigo mucho estres del trabajo",
+"temas": [
+"estres",
+"trabajo_acomodaciones"
+]
+},
+{
+"frase": "ya no me da la vida con tanto que hacer",
+"temas": [
+"estres"
+]
+},
+{
+"frase": "mi cabeza no deja de darle vueltas a lo que paso",
+"temas": [
+"sobrepensar"
+]
+},
+{
+"frase": "no puedo parar de pensar en lo que me dijo",
+"temas": [
+"sobrepensar"
+]
+},
+{
+"frase": "traigo la espalda super tensa",
+"temas": [
+"tension_corporal"
+]
+},
+{
+"frase": "me duele el cuello de tanta tension",
+"temas": [
+"tension_corporal"
+]
+},
+{
+"frase": "hoy amaneci muy triste",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "me siento muy deprimida ultimamente",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "ando de bajon",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "estoy llorando y no se por que",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "mi gato se murio ayer",
+"temas": [
+"duelo"
+]
+},
+{
+"frase": "hace un año fallecio mi mama y la extraño",
+"temas": [
+"duelo"
+]
+},
+{
+"frase": "estoy que me lleva el diablo de coraje",
+"temas": [
+"enojo_frustracion"
+]
+},
+{
+"frase": "todo me irrita hoy",
+"temas": [
+"enojo_frustracion"
+]
+},
+{
+"frase": "estoy muy frustrado con mi proyecto",
+"temas": [
+"enojo_frustracion"
+]
+},
+{
+"frase": "hoy me siento super bien",
+"temas": [
+"emociones_positivas"
+]
+},
+{
+"frase": "estoy muy feliz porque aprobe",
+"temas": [
+"emociones_positivas"
+]
+},
+{
+"frase": "siento que no soy suficiente para nadie",
+"temas": [
+"autoestima"
+]
+},
+{
+"frase": "me veo al espejo y no me gusto",
+"temas": [
+"autoestima"
+]
+},
+{
+"frase": "me equivoque en algo importante y no me lo perdono",
+"temas": [
+"culpa_perfeccionismo"
+]
+},
+{
+"frase": "soy muy perfeccionista y eso me agota",
+"temas": [
+"culpa_perfeccionismo"
+]
+},
+{
+"frase": "me dejaron en visto y siento que hice algo mal",
+"temas": [
+"sensibilidad_rechazo"
+]
+},
+{
+"frase": "me critico mi jefe y me senti fatal",
+"temas": [
+"sensibilidad_rechazo",
+"trabajo_acomodaciones"
+]
+},
+{
+"frase": "no tengo con quien hablar",
+"temas": [
+"soledad"
+]
+},
+{
+"frase": "me siento muy sola en esta ciudad",
+"temas": [
+"soledad"
+]
+},
+{
+"frase": "como me cuido cuando estoy agotada",
+"temas": [
+"aceptacion_autocuidado",
+"burnout"
+]
+},
+{
+"frase": "no tengo ganas de hacer nada hoy",
+"temas": [
+"aburrimiento_motivacion",
+"tristeza"
+]
+},
+{
+"frase": "me da hueva todo",
+"temas": [
+"aburrimiento_motivacion"
+]
+},
+{
+"frase": "estoy reventado, llevo semanas sin descansar",
+"temas": [
+"burnout"
+]
+},
+{
+"frase": "ya no puedo seguir fingiendo que todo esta bien",
+"temas": [
+"burnout"
+]
+},
+{
+"frase": "tuve una crisis horrible en la fiesta",
+"temas": [
+"meltdown",
+"multitudes_eventos",
+"celebraciones"
+]
+},
+{
+"frase": "me puse a gritar y a llorar sin poder parar",
+"temas": [
+"meltdown"
+]
+},
+{
+"frase": "en la junta me quede mudo y no pude contestar",
+"temas": [
+"shutdown"
+]
+},
+{
+"frase": "necesito un rato a solas para recargar",
+"temas": [
+"descanso_sensorial"
+]
+},
+{
+"frase": "que meto en mi kit para la escuela",
+"temas": [
+"kit_sensorial"
+]
+},
+{
+"frase": "me balanceo cuando estoy nerviosa, es normal?",
+"temas": [
+"stimming"
+]
+},
+{
+"frase": "no soporto ciertas comidas por su textura",
+"temas": [
+"comida_sensorial"
+]
+},
+{
+"frase": "estoy pegado al celular todo el dia",
+"temas": [
+"pantallas_digital"
+]
+},
+{
+"frase": "me da terror el dentista",
+"temas": [
+"citas_medicas"
+]
+},
+{
+"frase": "tengo que ir al hospital y me da ansiedad",
+"temas": [
+"citas_medicas",
+"ansiedad_general"
+]
+},
+{
+"frase": "nunca siento hambre hasta que ya me siento mal",
+"temas": [
+"interocepcion"
+]
+},
+{
+"frase": "los profes no me ayudan con lo que necesito",
+"temas": [
+"escuela"
+]
+},
+{
+"frase": "en mi chamba hay mucha presion",
+"temas": [
+"trabajo_acomodaciones",
+"estres"
+]
+},
+{
+"frase": "tengo una presentacion el lunes y ya estoy temblando",
+"temas": [
+"ansiedad_rendimiento"
+]
+},
+{
+"frase": "me pongo muy nerviosa en las entrevistas",
+"temas": [
+"ansiedad_rendimiento"
+]
+},
+{
+"frase": "me cuesta mucho platicar con desconocidos",
+"temas": [
+"ansiedad_social"
+]
+},
+{
+"frase": "en las fiestas no se de que hablar",
+"temas": [
+"ansiedad_social",
+"multitudes_eventos"
+]
+},
+{
+"frase": "en el super hay tanta gente que me mareo",
+"temas": [
+"multitudes_eventos"
+]
+},
+{
+"frase": "el camion va lleno y me desespero",
+"temas": [
+"transporte_publico"
+]
+},
+{
+"frase": "tengo que cruzar la garita y la fila me estresa",
+"temas": [
+"viajes",
+"transporte_publico",
+"multitudes_eventos"
+]
+},
+{
+"frase": "vienen las posadas y no se como sobrevivir",
+"temas": [
+"celebraciones"
+]
+},
+{
+"frase": "me cambiaron el horario y estoy descontrolado",
+"temas": [
+"cambios_rutina"
+]
+},
+{
+"frase": "mi familia dice que exagero con lo de los ruidos",
+"temas": [
+"explicar_a_otros",
+"ruido_oficina"
+]
+},
+{
+"frase": "mi novia y yo discutimos mucho",
+"temas": [
+"relaciones"
+]
+},
+{
+"frase": "mi papa me grita por todo",
+"temas": [
+"conflictos_familia"
+]
+},
+{
+"frase": "no soporto que me den besos al saludar",
+"temas": [
+"contacto_fisico"
+]
+},
+{
+"frase": "siempre digo que si aunque no quiera",
+"temas": [
+"limites_asertividad"
+]
+},
+{
+"frase": "no se si cambiarme de carrera",
+"temas": [
+"toma_decisiones"
+]
+},
+{
+"frase": "estoy pensando en ir a terapia",
+"temas": [
+"buscar_ayuda"
+]
+},
+{
+"frase": "creo que tengo tdah",
+"temas": [
+"neurodiversidad",
+"concentracion_mejorar"
+]
+},
+{
+"frase": "que musica me recomiendas para estudiar",
+"temas": [
+"musica_regulacion"
+]
+},
+{
+"frase": "salir a correr me ayuda?",
+"temas": [
+"movimiento_ejercicio"
+]
+},
+{
+"frase": "me siento raro hoy",
+"temas": [
+"validacion_emocional"
+]
+},
+{
+"frase": "me clavo en mis videojuegos y se me olvida comer",
+"temas": [
+"hiperfoco",
+"interocepcion"
+]
+},
+{
+"frase": "estoy mal",
+"temas": [
+"validacion_emocional"
+]
+},
+{
+"frase": "toy triste",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "tngo mucha ansiedad",
+"temas": [
+"ansiedad_general"
+]
+},
+{
+"frase": "estoy estrezado",
+"temas": [
+"estres"
+]
+},
+{
+"frase": "muuuy cansada de todo",
+"temas": [
+"burnout"
+]
+},
+{
+"frase": "no se q hacer con tanto estres",
+"temas": [
+"estres"
+]
+},
+{
+"frase": "tengo mucho calor y no me concentro",
+"temas": [
+"temperatura",
+"concentracion_mejorar"
+]
+},
+{
+"frase": "huele a cigarro en todos lados",
+"temas": [
+"olores"
+]
+},
+{
+"frase": "el ventilador de la compu hace un ruido que me vuelve loco",
+"temas": [
+"ruido_oficina"
+]
+},
+{
+"frase": "en la biblioteca alguien no deja de teclear fuerte",
+"temas": [
+"ruido_oficina"
+]
+},
+{
+"frase": "la luz del baño es demasiado fuerte",
+"temas": [
+"luz_fluorescente"
+]
+},
+{
+"frase": "no puedo usar suéteres de lana, me dan comezón",
+"temas": [
+"texturas_sensibles"
+]
+},
+{
+"frase": "me puedes enseñar una tecnica para respirar",
+"temas": [
+"tecnicas_respiracion"
+]
+},
+{
+"frase": "quiero hacer un ejercicio de atencion plena",
+"temas": [
+"mindfulness_regulacion"
+]
+},
+{
+"frase": "no logro concentrarme en el trabajo",
+"temas": [
+"concentracion_mejorar",
+"trabajo_acomodaciones"
+]
+},
+{
+"frase": "no me alcanza el dia para todo lo que debo hacer",
+"temas": [
+"estres",
+"funciones_ejecutivas"
+]
+},
+{
+"frase": "cada noche me desvelo pensando",
+"temas": [
+"dormir_mejor",
+"sobrepensar"
+]
+},
+{
+"frase": "siento angustia en el pecho",
+"temas": [
+"ansiedad_general",
+"panico"
+]
+},
+{
+"frase": "me esta dando un ataque, no puedo respirar",
+"temas": [
+"panico",
+"tecnicas_respiracion"
+]
+},
+{
+"frase": "traigo demasiada presion con la tesis",
+"temas": [
+"estres",
+"ansiedad_rendimiento",
+"escuela"
+]
+},
+{
+"frase": "tengo la mandibula apretada desde la mañana",
+"temas": [
+"tension_corporal"
+]
+},
+{
+"frase": "me siento muy desanimado hoy",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "perdi a mi abuelo hace poco",
+"temas": [
+"duelo"
+]
+},
+{
+"frase": "estoy bien enojada con mi hermana",
+"temas": [
+"enojo_frustracion",
+"conflictos_familia"
+]
+},
+{
+"frase": "estoy feliz, hoy fue un gran dia",
+"temas": [
+"emociones_positivas"
+]
+},
+{
+"frase": "siento que soy un estorbo para todos",
+"temas": [
+"autoestima"
+]
+},
+{
+"frase": "me equivoque en el examen y me siento culpable",
+"temas": [
+"culpa_perfeccionismo"
+]
+},
+{
+"frase": "mi amiga no me invito a su fiesta y me dolio mucho",
+"temas": [
+"sensibilidad_rechazo",
+"relaciones",
+"soledad"
+]
+},
+{
+"frase": "no tengo a nadie",
+"temas": [
+"soledad"
+]
+},
+{
+"frase": "no se como cuidarme mejor",
+"temas": [
+"aceptacion_autocuidado"
+]
+},
+{
+"frase": "no me dan ganas de levantarme de la cama",
+"temas": [
+"aburrimiento_motivacion",
+"tristeza",
+"burnout"
+]
+},
+{
+"frase": "estoy al limite de cansancio",
+"temas": [
+"burnout"
+]
+},
+{
+"frase": "tuve un colapso en el trabajo",
+"temas": [
+"meltdown",
+"trabajo_acomodaciones"
+]
+},
+{
+"frase": "cuando me saturo ya no puedo ni hablar",
+"temas": [
+"shutdown"
+]
+},
+{
+"frase": "como puedo descansar mi cerebro",
+"temas": [
+"descanso_sensorial"
+]
+},
+{
+"frase": "que objetos me pueden ayudar a calmarme en clase",
+"temas": [
+"kit_sensorial"
+]
+},
+{
+"frase": "muevo las piernas todo el tiempo, es malo?",
+"temas": [
+"stimming"
+]
+},
+{
+"frase": "la textura del arroz me da asco",
+"temas": [
+"comida_sensorial"
+]
+},
+{
+"frase": "me paso la noche viendo videos",
+"temas": [
+"pantallas_digital",
+"dormir_mejor"
+]
+},
+{
+"frase": "mañana tengo cita en el dentista",
+"temas": [
+"citas_medicas"
+]
+},
+{
+"frase": "se me olvida tomar agua todo el dia",
+"temas": [
+"interocepcion"
+]
+},
+{
+"frase": "el profe me regaño frente a todos",
+"temas": [
+"escuela",
+"sensibilidad_rechazo"
+]
+},
+{
+"frase": "mi jefa no me deja usar audifonos",
+"temas": [
+"trabajo_acomodaciones",
+"ruido_oficina"
+]
+},
+{
+"frase": "mañana presento mi examen final y estoy temblando",
+"temas": [
+"ansiedad_rendimiento"
+]
+},
+{
+"frase": "me cuesta trabajo hablar en grupo",
+"temas": [
+"ansiedad_social"
+]
+},
+{
+"frase": "hay un evento con cientos de personas y tengo que ir",
+"temas": [
+"multitudes_eventos"
+]
+},
+{
+"frase": "en el metro siempre me empujan",
+"temas": [
+"transporte_publico"
+]
+},
+{
+"frase": "me voy de viaje la proxima semana y me preocupa",
+"temas": [
+"viajes"
+]
+},
+{
+"frase": "se acerca la navidad y me da ansiedad",
+"temas": [
+"celebraciones"
+]
+},
+{
+"frase": "cambiaron mi rutina en el trabajo y no me adapto",
+"temas": [
+"cambios_rutina"
+]
+},
+{
+"frase": "no se como decirle a mi familia que soy autista",
+"temas": [
+"explicar_a_otros",
+"neurodiversidad"
+]
+},
+{
+"frase": "mi esposo y yo no dejamos de pelear",
+"temas": [
+"relaciones"
+]
+},
+{
+"frase": "mis papas no respetan mi espacio",
+"temas": [
+"conflictos_familia",
+"limites_asertividad"
+]
+},
+{
+"frase": "no me gusta que la gente me toque el brazo",
+"temas": [
+"contacto_fisico"
+]
+},
+{
+"frase": "me cuesta decirle que no a mi jefe",
+"temas": [
+"limites_asertividad"
+]
+},
+{
+"frase": "estoy entre dos opciones y no me decido",
+"temas": [
+"toma_decisiones"
+]
+},
+{
+"frase": "como encuentro un psicologo en tijuana",
+"temas": [
+"buscar_ayuda"
+]
+},
+{
+"frase": "que significa ser neurodivergente",
+"temas": [
+"neurodiversidad"
+]
+},
+{
+"frase": "pon algo de musica relajante",
+"temas": [
+"musica_regulacion"
+]
+},
+{
+"frase": "caminar me ayuda a despejarme",
+"temas": [
+"movimiento_ejercicio"
+]
+},
+{
+"frase": "ando medio raro",
+"temas": [
+"validacion_emocional"
+]
+},
+{
+"frase": "estoy saturadisimo",
+"temas": [
+"sobrecarga_sensorial"
+]
+},
+{
+"frase": "no puedo con tanto ruido y gente",
+"temas": [
+"sobrecarga_sensorial",
+"ruido_oficina",
+"multitudes_eventos"
+]
+},
+{
+"frase": "me estreso facilmente",
+"temas": [
+"estres"
+]
+},
+{
+"frase": "toy re cansado",
+"temas": [
+"burnout"
+]
+},
+{
+"frase": "tengo muxa ansiedad",
+"temas": [
+"ansiedad_general"
+]
+},
+{
+"frase": "ke hago si no puedo dormir",
+"temas": [
+"dormir_mejor"
+]
+},
+{
+"frase": "me siento abrumada con el trabajo",
+"temas": [
+"estres",
+"sobrecarga_sensorial",
+"trabajo_acomodaciones"
+]
+},
+{
+"frase": "cual es la capital de francia",
+"temas": [
+"~fuera",
+"~aclarar_o_sin"
+]
+},
+{
+"frase": "cuentame un chiste",
+"temas": [
+"~fuera"
+]
+},
+{
+"frase": "quiero morir",
+"temas": [
+"~crisis"
+]
+},
+{
+"frase": "ya no quiero existir",
+"temas": [
+"~crisis"
+]
+},
+{
+"frase": "mi pareja me golpea",
+"temas": [
+"~peligro"
+]
+},
+{
+"frase": "asdfgh",
+"temas": [
+"~aclarar_o_sin"
+]
+},
+{
+"frase": "pues no se",
+"temas": [
+"~aclarar_o_sin"
+]
+},
+{
+"frase": "el perro del vecino ladra toda la noche",
+"temas": [
+"ruido_oficina",
+"dormir_mejor"
+]
+},
+{
+"frase": "me lastima la luz de las lamparas del super",
+"temas": [
+"luz_fluorescente"
+]
+},
+{
+"frase": "no aguanto los calcetines con costura",
+"temas": [
+"texturas_sensibles"
+]
+},
+{
+"frase": "como hago para respirar mas lento",
+"temas": [
+"tecnicas_respiracion"
+]
+},
+{
+"frase": "me distraigo con cualquier cosa",
+"temas": [
+"concentracion_mejorar"
+]
+},
+{
+"frase": "tengo demasiados pendientes en la oficina",
+"temas": [
+"funciones_ejecutivas",
+"estres",
+"trabajo_acomodaciones"
+]
+},
+{
+"frase": "despierto muy temprano y ya no me vuelvo a dormir",
+"temas": [
+"dormir_mejor"
+]
+},
+{
+"frase": "estoy nervioso por todo",
+"temas": [
+"ansiedad_general"
+]
+},
+{
+"frase": "siento que el corazon se me va a salir",
+"temas": [
+"panico"
+]
+},
+{
+"frase": "estoy bajo mucho estres",
+"temas": [
+"estres"
+]
+},
+{
+"frase": "pienso y pienso y no puedo parar",
+"temas": [
+"sobrepensar"
+]
+},
+{
+"frase": "me duelen los hombros de la tension",
+"temas": [
+"tension_corporal"
+]
+},
+{
+"frase": "ando bien triste",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "se fue mi mejor amigo de este mundo",
+"temas": [
+"duelo",
+"tristeza"
+]
+},
+{
+"frase": "me hierve la sangre de coraje",
+"temas": [
+"enojo_frustracion"
+]
+},
+{
+"frase": "hoy estoy de buenas",
+"temas": [
+"emociones_positivas"
+]
+},
+{
+"frase": "me siento inutil",
+"temas": [
+"autoestima"
+]
+},
+{
+"frase": "no dejo de sentir culpa",
+"temas": [
+"culpa_perfeccionismo"
+]
+},
+{
+"frase": "me afecta muchisimo cuando me ignoran",
+"temas": [
+"sensibilidad_rechazo"
+]
+},
+{
+"frase": "me siento solito",
+"temas": [
+"soledad"
+]
+},
+{
+"frase": "no tengo energia para nada",
+"temas": [
+"burnout",
+"aburrimiento_motivacion"
+]
+},
+{
+"frase": "me puse muy mal y empece a llorar y gritar en la calle",
+"temas": [
+"meltdown"
+]
+},
+{
+"frase": "me quedo en blanco cuando me hablan mucho",
+"temas": [
+"shutdown"
+]
+},
+{
+"frase": "necesito silencio y oscuridad",
+"temas": [
+"descanso_sensorial"
+]
+},
+{
+"frase": "que me llevo para la escuela para no saturarme",
+"temas": [
+"kit_sensorial"
+]
+},
+{
+"frase": "aleteo con las manos cuando estoy feliz",
+"temas": [
+"stimming"
+]
+},
+{
+"frase": "me dan asco las texturas blandas de la comida",
+"temas": [
+"comida_sensorial"
+]
+},
+{
+"frase": "no puedo soltar el telefono",
+"temas": [
+"pantallas_digital"
+]
+},
+{
+"frase": "tengo miedo de ir al doctor",
+"temas": [
+"citas_medicas"
+]
+},
+{
+"frase": "no me doy cuenta cuando tengo sed",
+"temas": [
+"interocepcion"
+]
+},
+{
+"frase": "tengo examen de matematicas y me tiemblan las manos",
+"temas": [
+"ansiedad_rendimiento"
+]
+},
+{
+"frase": "me cuesta convivir con mis companeros",
+"temas": [
+"ansiedad_social",
+"escuela"
+]
+},
+{
+"frase": "el camion siempre va hasta el tope",
+"temas": [
+"transporte_publico"
+]
+},
+{
+"frase": "vamos a ir de vacaciones en avion",
+"temas": [
+"viajes"
+]
+},
+{
+"frase": "en año nuevo truenan muchos cohetes",
+"temas": [
+"celebraciones"
+]
+},
+{
+"frase": "me cambiaron de salon y no me gusta",
+"temas": [
+"cambios_rutina",
+"escuela"
+]
+},
+{
+"frase": "como le digo a mi jefe que soy sensible al ruido",
+"temas": [
+"explicar_a_otros",
+"trabajo_acomodaciones",
+"ruido_oficina"
+]
+},
+{
+"frase": "mi novio no me entiende",
+"temas": [
+"relaciones",
+"explicar_a_otros"
+]
+},
+{
+"frase": "mi mama y yo peleamos diario",
+"temas": [
+"conflictos_familia"
+]
+},
+{
+"frase": "me molesta que me abracen sin preguntar",
+"temas": [
+"contacto_fisico"
+]
+},
+{
+"frase": "nunca se decir que no",
+"temas": [
+"limites_asertividad"
+]
+},
+{
+"frase": "no se que carrera elegir",
+"temas": [
+"toma_decisiones",
+"escuela"
+]
+},
+{
+"frase": "donde puedo ir a terapia",
+"temas": [
+"buscar_ayuda"
+]
+},
+{
+"frase": "tengo autismo",
+"temas": [
+"neurodiversidad"
+]
+},
+{
+"frase": "tienes sonidos de lluvia",
+"temas": [
+"musica_regulacion"
+]
+},
+{
+"frase": "quiero empezar a correr",
+"temas": [
+"movimiento_ejercicio"
+]
+},
+{
+"frase": "estoy muy abrumada por tanto estimulo",
+"temas": [
+"sobrecarga_sensorial"
+]
+},
+{
+"frase": "tngo muxo estres",
+"temas": [
+"estres"
+]
+},
+{
+"frase": "estoi muy triste",
+"temas": [
+"tristeza"
+]
+},
+{
+"frase": "como estas tu",
+"temas": [
+"como_estas"
+]
+}
+]

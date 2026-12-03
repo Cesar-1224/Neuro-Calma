@@ -1,0 +1,27 @@
+node_modules/
+.firebase/
+*-debug.log
+android/app/build/
+ios/App/Pods/
+ios/App/build/
+*.keystore
+*.jks
+www/
+
+# secretos locales de la API (llave de OpenAI)
+api/.dev.vars
+.dev.vars
+
+node_modules/
+.dev.vars
+api/.dev.vars
+.env
+.env.*
+.firebase/
+.wrangler/
+www/
+android/app/build/
+android/.gradle/
+*.keystore
+*.jks
+*.log

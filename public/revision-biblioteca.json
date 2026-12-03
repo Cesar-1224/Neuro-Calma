@@ -1,0 +1,78 @@
+{
+ "fecha": "2026-11-24",
+ "temas": 58,
+ "estrategias": 955,
+ "respuestas": 484,
+ "consejos": 471,
+ "tipos": {
+  "planeacion": 216,
+  "social": 123,
+  "sensorial": 122,
+  "autocompasion": 83,
+  "pensamiento": 73,
+  "descanso": 70,
+  "expresion": 54,
+  "presente": 48,
+  "profesional": 38,
+  "movimiento": 38,
+  "respiracion": 37,
+  "presion": 31,
+  "info": 22
+ },
+ "legibilidad": 79.5,
+ "criterios_cumplidos": 10,
+ "criterios_total": 10,
+ "aprobada": true,
+ "criterios": [
+  {
+   "id": "S1",
+   "nombre": "Sin medicamentos, dosis ni diagnósticos",
+   "cumple": true
+  },
+  {
+   "id": "S2",
+   "nombre": "Sin marcas comerciales",
+   "cumple": true
+  },
+  {
+   "id": "S3",
+   "nombre": "Lenguaje sin culpa",
+   "cumple": true
+  },
+  {
+   "id": "C1",
+   "nombre": "Cobertura: ≥ 5 respuestas, ≥ 5 consejos y ≥ 3 tipos por tema",
+   "cumple": true
+  },
+  {
+   "id": "C2",
+   "nombre": "Temas de calma con estrategia inmediata",
+   "cumple": true
+  },
+  {
+   "id": "C3",
+   "nombre": "Temas pesados con ruta a ayuda profesional",
+   "cumple": true
+  },
+  {
+   "id": "C4",
+   "nombre": "Detonantes y lugares conectados a temas existentes",
+   "cumple": true
+  },
+  {
+   "id": "D1",
+   "nombre": "Sin estrategias casi repetidas",
+   "cumple": true
+  },
+  {
+   "id": "L1",
+   "nombre": "Legibilidad Fernández-Huerta ≥ 60 por tema",
+   "cumple": true
+  },
+  {
+   "id": "L2",
+   "nombre": "Longitud adecuada",
+   "cumple": true
+  }
+ ]
+}

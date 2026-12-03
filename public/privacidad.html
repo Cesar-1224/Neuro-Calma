@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviso de privacidad — NeuroCalma</title>
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<meta name="theme-color" content="#012059">
+<style>
+:root{--pri-d:#012059;--text:#2d3436;--muted:#636e72;--bg:#f0f4ff;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--pri-d:#9ec5ff;--text:#e8eef9;--muted:#a9b4c6;--bg:#0b1020;--card:#141b2d}}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:#012059;color:#fff;padding:16px 20px}
+header a{color:#fff;text-decoration:none;font-weight:600}
+main{max-width:760px;margin:24px auto;padding:24px;background:var(--card);border-radius:18px}
+h1{color:var(--pri-d);font-size:1.5rem;margin-top:0}
+h2{color:var(--pri-d);font-size:1.1rem;margin-top:28px}
+.muted{color:var(--muted);font-size:.9rem}
+.aviso{border-left:4px solid #e67700;padding:10px 14px;background:rgba(230,119,0,.08);border-radius:8px}
+a{color:var(--pri-d)}
+@media (max-width:600px){main{margin:0;border-radius:0}}
+</style>
+</head>
+<body>
+<header><a href="index.html" style="display:inline-block;padding:8px 0;min-height:24px">← Volver a NeuroCalma</a></header>
+<main>
+<h1>Aviso de privacidad</h1>
+<p class="muted">Última actualización: 31 de octubre de 2026</p>
+
+<p><strong>Luz María Bautista Trejo</strong> (en adelante, “NeuroCalma”), con correo de contacto
+<a href="mailto:cesarperezepgm@gmail.com">cesarperezepgm@gmail.com</a>, es la responsable del tratamiento de tus datos
+personales en la aplicación NeuroCalma (web, Android e iOS), conforme a la legislación mexicana de protección de datos personales.</p>
+
+<h2>1. Qué datos recopilamos</h2>
+<ul>
+  <li><strong>Datos de cuenta:</strong> nombre y correo electrónico. Si entras con Google o Apple, recibimos tu nombre y correo
+      de ese servicio. Tu contraseña la gestiona Google Firebase Authentication de forma cifrada; nunca la vemos.</li>
+  <li><strong>Conversaciones:</strong> lo que escribes, las respuestas del asistente, el tema detectado y las valoraciones que des.</li>
+  <li><strong>Memoria del asistente:</strong> una lista de los temas que has hablado (por ejemplo “dormir mejor”), cuándo
+      y qué se te sugirió; cómo prefieres que te llame y si prefieres respuestas cortas o detalladas; y qué sugerencias
+      te dijiste que te funcionaron o no (cuando escribes «me sirvió», «no me sirvió» o usas esos botones); qué <em>tipos</em> de
+      estrategia te suelen funcionar (por ejemplo respiración, movimiento o ajustes del entorno); las calificaciones del 1 al 10
+      que des sobre cómo te sientes antes y después de un ejercicio; y palabras propias que el asistente aprendió de ti
+      (por ejemplo, que cuando dices «chipil» hablas de tristeza). Sirve para adaptar las respuestas a ti.</li>
+  <li><strong>Perfil sensorial (opcional):</strong> qué tan sensible eres a cada tipo de estímulo (oído, vista, tacto, etc.),
+      detonantes que conoces, qué estrategias te calman o prefieres evitar, notas que quieras agregar y si usas el modo de
+      baja estimulación. Es una guía para personalizar sugerencias; <em>no es un diagnóstico</em>.</li>
+  <li><strong>Registro de situaciones (opcional):</strong> cuando registras una situación (en «Mi espacio sensorial» o diciéndole
+      al asistente «anota que…»): fecha y hora, lugar, actividad, detonantes, nivel de ruido e iluminación, intensidad antes y
+      después, la estrategia que usaste y notas. Con esto se calculan tus patrones (detonantes frecuentes, horarios, lugares,
+      qué te funciona y tendencias). El análisis se hace en tu dispositivo; los registros no se comparten con nadie.
+      Puedes editarlos o borrarlos uno por uno.</li>
+  <li><strong>Respuesta mejorada (opcional):</strong> el chat tiene dos modos. En <em>Normal</em> (el predeterminado) todo se
+      responde en tu dispositivo con la memoria de NeuroCalma y no se envía nada a internet. Si eliges <em>Mejorada</em>, tu mensaje,
+      los últimos mensajes de la conversación (quitando correos y teléfonos, sin tu nombre) y un resumen de lo que el asistente
+      sabe de tus preferencias (tema, estrategias que te han servido y sentidos a los que eres sensible; nunca tus notas) se envían
+      a la API de NeuroCalma, alojada en Cloudflare, que los pasa a OpenAI para mejorar la respuesta (si OpenAI no está disponible,
+      se usa un modelo de Cloudflare). Se pide a OpenAI que no guarde la conversación (<em>store: false</em>); según sus políticas
+      de API, los datos no se usan para entrenar modelos y pueden conservarse hasta 30 días solo para detectar abusos.
+      El botón «Escribir resumen con IA» (solo en modo Mejorada) envía únicamente los números de tus registros, nunca tus notas.
+      La API verifica que tengas sesión iniciada y <em>no guarda</em> los textos. Puedes volver a Normal en cualquier momento,
+      junto al cuadro de texto del chat.</li>
+  <li><strong>Vocabulario compartido (anónimo):</strong> cuando el asistente aprende una palabra nueva de ti, suma 1 a un contador de esa
+      palabra y el tema al que se refiere (por ejemplo «chipil → tristeza»), <em>sin tu nombre, correo ni identificador de cuenta</em>.
+      Solo se guardan palabras sueltas (letras), nunca frases ni números. El asistente empieza a usar una palabra para todas las
+      personas cuando varias coinciden.</li>
+  <li><strong>Preguntas sin respuesta (anónimas):</strong> cuando el asistente no entiende un mensaje, se guarda una copia
+      corta (máximo 160 caracteres) <em>sin tu nombre, correo ni identificador de cuenta</em>, quitando automáticamente
+      correos y números de teléfono, para que podamos agregar contenido sobre ese tema.</li>
+  <li><strong>Datos técnicos mínimos</strong> que Firebase registra para operar el servicio (por ejemplo, fecha de inicio de sesión).</li>
+</ul>
+<p>No usamos publicidad, no vendemos tus datos y no los compartimos con terceros para fines comerciales.</p>
+
+<h2>2. Datos personales sensibles</h2>
+<p>Lo que escribes puede incluir información sobre tu salud emocional o tu estado de ánimo, que la ley considera
+<strong>datos personales sensibles</strong>. Al crear tu cuenta y marcar la casilla de aceptación nos das tu
+<strong>consentimiento expreso</strong> para tratarlos únicamente con las finalidades de este aviso. Puedes retirarlo en
+cualquier momento eliminando tu cuenta.</p>
+
+<h2>3. Para qué los usamos</h2>
+<ul>
+  <li>Crear tu cuenta e iniciar sesión.</li>
+  <li>Guardar tu historial para que lo veas en tus dispositivos.</li>
+  <li>Que el asistente recuerde los temas que has hablado y retome la conversación contigo.</li>
+  <li>Adaptar las respuestas a ti: tu forma preferida de trato, el largo de las respuestas y priorizar lo que te funciona
+      (y el tipo de estrategias que te funcionan) también en otros temas.</li>
+  <li>Entender mejor cómo habla la gente, con el vocabulario compartido anónimo descrito arriba.</li>
+  <li>Mejorar qué respuesta muestra el asistente a todas las personas, usando el promedio <em>anónimo</em> de las valoraciones;
+      decir «me sirvió» o «no me sirvió» cuenta como una valoración (ese promedio no guarda quién la dio).</li>
+  <li>Detectar temas que el asistente aún no sabe responder, con las preguntas anónimas descritas arriba.</li>
+</ul>
+<p>El asistente funciona dentro de la aplicación: tus mensajes no se envían a servicios externos de inteligencia artificial.</p>
+
+<h2>4. Dónde se guardan</h2>
+<p>En Google Firebase (Authentication y Cloud Firestore), en servidores de Google en Estados Unidos. Al usar
+NeuroCalma aceptas esta transferencia, necesaria para prestar el servicio. Cada cuenta solo puede acceder a sus propios datos.</p>
+<p><b>En tu celular:</b> el recordatorio diario se programa en el propio teléfono (no pasa por ningún servidor).
+Cuando exportas tus registros (CSV) o compartes tu resumen, el archivo o texto queda en tu dispositivo y tú eliges
+con quién compartirlo; NeuroCalma no lo envía a nadie. La app no permite respaldos automáticos de sus datos locales en la nube.</p>
+
+<h2>5. Cuánto tiempo los conservamos</h2>
+<p>Mientras tu cuenta exista. Cuando borras una conversación, también se borra de la memoria del asistente lo que venía
+de ella. Al eliminar tu cuenta se borran tu perfil, tus conversaciones, tus mensajes y la memoria del asistente
+(incluidas tus preferencias, lo que te funcionó y las palabras que aprendió de ti). También puedes escribirle al asistente
+«olvida lo que sabes de mí» para borrar su memoria sin borrar tus conversaciones. Las preguntas anónimas, el vocabulario
+compartido y los promedios de valoraciones no están
+ligados a tu cuenta, por lo que no es posible identificarlos ni borrarlos por persona; las preguntas anónimas se eliminan
+una vez revisadas. Te recomendamos no escribir en el chat datos que te identifiquen (dirección, teléfono, nombres completos).</p>
+
+<h2>6. Tus derechos (ARCO)</h2>
+<p>Puedes acceder, rectificar, cancelar u oponerte al tratamiento de tus datos, así como revocar tu consentimiento:</p>
+<ul>
+  <li><strong>Eliminar tu cuenta y todos tus datos:</strong> <a href="eliminar-cuenta.html">eliminar-cuenta.html</a>
+      (también desde la app: sección de historial → “Eliminar mi cuenta”).</li>
+  <li>Cualquier otra solicitud: escribe a <a href="mailto:cesarperezepgm@gmail.com">cesarperezepgm@gmail.com</a> indicando
+      tu nombre, el correo de tu cuenta y lo que solicitas. Te responderemos en un máximo de 20 días hábiles.</li>
+</ul>
+
+<h2>7. Uso responsable</h2>
+<p class="aviso">NeuroCalma es una herramienta de bienestar y apoyo para la regulación sensorial.
+<strong>No es un servicio médico ni psicológico, no da diagnósticos y no sustituye la atención de un profesional.</strong>
+Si estás en crisis o en peligro, llama a la <strong>Línea de la Vida: 800 911 2000</strong> (México, 24 h, gratuita)
+o al <strong>911</strong>.</p>
+
+<h2>8. Edad mínima</h2>
+<p>NeuroCalma es para personas de <strong>18 años o más</strong>. Como la aplicación trata datos sensibles sobre bienestar
+emocional, no está dirigida a menores de edad. Si eres madre, padre o tutor y crees que un menor creó una cuenta,
+escríbenos para eliminarla.</p>
+
+<h2>9. Cambios a este aviso</h2>
+<p>Si este aviso cambia, actualizaremos esta página y la fecha de arriba.</p>
+</main>
+</body>
+</html>

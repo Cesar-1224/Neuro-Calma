@@ -1,0 +1,52 @@
+# ═══════════════════════════════════════════════════════════
+# Compilación de NeuroCalma para iPhone en la nube (sin Mac)
+# Codemagic: 500 minutos gratis al mes en Mac M2 (cuenta personal).
+# Requisitos: cuenta de Apple Developer ($99 USD/año) y la app creada en App Store Connect.
+# Ver GUIA: "iOS sin Mac (Codemagic)".
+# ═══════════════════════════════════════════════════════════
+workflows:
+  ios-testflight:
+    name: NeuroCalma iOS → TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: NeuroCalma ASC        # nombre EXACTO de tu clave API en Codemagic
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.neurocalma.app
+      vars:
+        APP_STORE_APPLE_ID: 0000000000         # "Apple ID" numérico de la app (App Store Connect → Información de la app)
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Instalar dependencias
+        script: npm install
+      - name: Preparar proyecto iOS (Google, Apple, cifrado)
+        script: |
+          if [ ! -d ios ]; then npx cap add ios; fi
+          gem list -i xcodeproj >/dev/null || gem install xcodeproj --no-document
+          node scripts/construir-movil.mjs
+          node scripts/preparar-ios.mjs
+          npx cap sync ios
+      - name: Íconos y pantalla de inicio
+        script: npx @capacitor/assets generate --ios --iconBackgroundColor "#012059" --splashBackgroundColor "#012059" --splashBackgroundColorDark "#012059" || true
+      - name: Firma
+        script: xcode-project use-profiles
+      - name: Número de compilación
+        script: |
+          ULTIMO=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          cd ios/App && agvtool new-version -all $((ULTIMO + 1))
+      - name: Compilar IPA
+        script: |
+          if [ -d ios/App/App.xcworkspace ]; then
+            xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App
+          else
+            xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+          fi
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeuroCalma · Calma rápida</title>
+<meta name="theme-color" content="#012059">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+try {
+  const t = localStorage.getItem('neurocalma-theme');
+  document.documentElement.dataset.theme = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  document.documentElement.dataset.baja = localStorage.getItem('nc-baja') === '1' ? '1' : '0';
+  const f = localStorage.getItem('neurocalma-font'); if (['16', '18', '20'].includes(f)) document.documentElement.style.fontSize = f + 'px';
+} catch (e) { /* sin almacenamiento */ }
+</script>
+<style>
+:root{--pri:#012059;--acc:#2f6fd6;--bg:#f4f6fa;--card:#fff;--text:#14213d;--muted:#5b6b85;--line:#dfe5ef;--ok:#1d7a4a;--suave:#eef3fb;--circulo:#2f6fd6}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0b1426;--card:#16243b;--text:#e5ecf7;--muted:#a8b8cf;--line:#2b3d59;--suave:#1b2c47;--acc:#7fb0ff;--ok:#6fd39c;--circulo:#7fb0ff}
+html[data-baja="1"]{--acc:#5d6b80;--circulo:#8995a6}
+html[data-baja="1"] *{animation:none!important;transition:none!important;box-shadow:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{background:#012059;color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 12px calc(16px + env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
+html[data-baja="1"] header{background:#3d4a5e}
+header h1{font-size:1.05rem;margin:0;font-weight:650}
+header a{margin-left:auto;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 10px;font-size:.85rem;text-decoration:none}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.paso{display:flex;flex-direction:column;gap:14px;flex:1}
+.paso[hidden]{display:none}
+h2{font-size:1.25rem;margin:0}
+p.ayuda{color:var(--muted);margin:0}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.escala button,.opcion,.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;font:inherit;cursor:pointer}
+.escala button{min-height:56px;font-size:1.2rem;font-weight:600}
+.escala button[aria-pressed="true"]{background:var(--suave);border-color:var(--acc)}
+.opcion{display:block;width:100%;text-align:left;padding:14px 16px;min-height:64px}
+.opcion b{display:block;font-size:1.05rem}.opcion span{color:var(--muted);font-size:.9rem}
+.btn{padding:12px 16px;min-height:48px;font-weight:600}
+.btn.pri{background:#012059;color:#fff;border-color:#012059}
+html[data-baja="1"] .btn.pri{background:#3d4a5e;border-color:#3d4a5e}
+.fila{display:flex;gap:8px;flex-wrap:wrap}
+.fila .btn{flex:1}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.guia{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;min-height:320px}
+.circulo{width:220px;height:220px;border-radius:50%;background:var(--circulo);opacity:.18;transform:scale(.55);transition:transform 4s ease-in-out,opacity 4s ease-in-out}
+.circulo.inhala{transform:scale(1);opacity:.35}
+.circulo.exhala{transform:scale(.55);opacity:.18;transition-duration:6s}
+html[data-baja="1"] .circulo{display:none}
+@media (prefers-reduced-motion:reduce){.circulo{display:none}}
+.fase{font-size:1.6rem;font-weight:650;margin:0}
+.cuenta{font-size:1.1rem;color:var(--muted);margin:0;font-variant-numeric:tabular-nums}
+.instruccion{font-size:1.25rem;line-height:1.5;margin:0;max-width:30ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 12px;font:inherit;min-height:40px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--suave);border-color:var(--acc);font-weight:600}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.resultado{background:var(--suave);border-radius:12px;padding:14px 16px;font-size:1.05rem}
+.ayudaurgente{margin-top:auto;padding-top:16px;font-size:.88rem;color:var(--muted);text-align:center}
+.ayudaurgente a{color:inherit;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Calma rápida</h1>
+  <a href="index.html" id="salir">Salir</a>
+</header>
+<main>
+  <!-- 1. intensidad antes -->
+  <section class="paso" id="pasoAntes" aria-labelledby="tAntes">
+    <h2 id="tAntes">¿Qué tan fuerte lo sientes ahorita?</h2>
+    <p class="ayuda">1 es poquito, 10 es lo máximo. Si no quieres pensarlo, puedes saltarlo.</p>
+    <div class="escala" id="escalaAntes" role="group" aria-label="Intensidad de 1 a 10"></div>
+    <div class="fila"><button class="btn" type="button" id="saltarAntes">Saltar</button></div>
+  </section>
+
+  <!-- 2. elegir técnica -->
+  <section class="paso" id="pasoElegir" hidden aria-labelledby="tElegir">
+    <h2 id="tElegir">¿Qué te ayuda más ahorita?</h2>
+    <button class="opcion" type="button" data-tecnica="respiracion"><b>Respirar lento</b><span>Inhala 4, exhala 6 · 1 minuto</span></button>
+    <button class="opcion" type="button" data-tecnica="respiracion3"><b>Respirar un poco más</b><span>Inhala 4, exhala 6 · 3 minutos</span></button>
+    <button class="opcion" type="button" data-tecnica="aterrizar"><b>Aterrizar en el presente</b><span>5 cosas que ves, 4 que tocas, 3 que oyes…</span></button>
+    <button class="opcion" type="button" data-tecnica="presion"><b>Presión y soltar</b><span>Empuja las palmas y suelta, 3 veces</span></button>
+  </section>
+
+  <!-- 3. guía -->
+  <section class="paso" id="pasoGuia" hidden>
+    <div class="guia">
+      <div class="circulo" id="circulo" aria-hidden="true"></div>
+      <p class="fase" id="fase" aria-live="polite"></p>
+      <p class="cuenta" id="cuenta" aria-hidden="true"></p>
+      <p class="instruccion" id="instruccion"></p>
+    </div>
+    <div class="fila">
+      <button class="btn" type="button" id="siguiente" hidden>Listo</button>
+      <button class="btn" type="button" id="terminar">Terminar</button>
+    </div>
+  </section>
+
+  <!-- 4. intensidad después y guardar -->
+  <section class="paso" id="pasoDespues" hidden aria-labelledby="tDespues">
+    <h2 id="tDespues">¿Cómo quedaste?</h2>
+    <div class="escala" id="escalaDespues" role="group" aria-label="Intensidad después, de 0 a 10"></div>
+    <details id="detalles">
+      <summary>Agregar dónde estabas y qué te afectó (opcional)</summary>
+      <p class="ayuda" style="margin:8px 0 6px">¿Dónde?</p>
+      <div class="chips" id="lugares"></div>
+      <p class="ayuda" style="margin:10px 0 6px">¿Qué te afectó?</p>
+      <div class="chips" id="detonantes"></div>
+    </details>
+    <div class="fila">
+      <button class="btn pri" type="button" id="guardar">Guardar en mi registro</button>
+      <button class="btn" type="button" id="otraVez">Otra técnica</button>
+    </div>
+    <p class="ayuda" id="avisoSesion" hidden>Para guardarlo en tu registro, inicia sesión en el chat. La técnica funciona igual sin cuenta.</p>
+  </section>
+
+  <!-- 5. fin -->
+  <section class="paso" id="pasoFin" hidden aria-labelledby="tFin">
+    <h2 id="tFin" tabindex="-1">Bien hecho 💙</h2>
+    <p class="resultado" id="resultado"></p>
+    <div class="fila">
+      <a class="btn pri" href="index.html" style="text-align:center;text-decoration:none">Volver al chat</a>
+      <a class="btn" href="mi-espacio.html" style="text-align:center;text-decoration:none;color:inherit">Ver mis patrones</a>
+    </div>
+    <button class="btn" type="button" id="denuevo">Hacer otra técnica</button>
+  </section>
+
+  <p class="ayudaurgente">¿Estás en peligro o pensando en hacerte daño? Llama a la Línea de la Vida
+    <a href="tel:8009112000">800 911 2000</a> (24 h, gratis) o al <a href="tel:911">911</a>.</p>
+</main>
+<script src="js/movil.js"></script>
+<script type="module" src="js/neurocalma-firebase.js"></script>
+<script type="module" src="js/calma.js"></script>
+</body>
+</html>

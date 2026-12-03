@@ -1,0 +1,7 @@
+Archivos que tú agregas aquí (se descargan de la consola de Firebase):
+
+  nativo/android/google-services.json      ← Firebase → ⚙ Configuración → Tus apps → Android (com.neurocalma.app)
+  nativo/ios/GoogleService-Info.plist      ← Firebase → ⚙ Configuración → Tus apps → iOS (com.neurocalma.app)
+
+Luego:  npm run android   o   npm run ios
+Los scripts los copian al lugar correcto y configuran Google/Apple automáticamente.

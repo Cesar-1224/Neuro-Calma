@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeuroCalma · Mi espacio sensorial</title>
+<meta name="theme-color" content="#012059">
+<link rel="icon" href="icons/favicon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+// Tema y baja estimulación antes de pintar (los mismos ajustes que el chat)
+try {
+  const t = localStorage.getItem('neurocalma-theme');
+  document.documentElement.dataset.theme = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  document.documentElement.dataset.baja = localStorage.getItem('nc-baja') === '1' ? '1' : '0';
+  const f = localStorage.getItem('neurocalma-font'); if (['16', '18', '20'].includes(f)) document.documentElement.style.fontSize = f + 'px';
+} catch (e) { /* sin almacenamiento */ }
+</script>
+<style>
+:root{--pri:#012059;--acc:#2f6fd6;--bg:#f4f6fa;--card:#fff;--text:#14213d;--muted:#5b6b85;--line:#dfe5ef;--ok:#1d7a4a;--mal:#b3261e;--suave:#eef3fb;--barra:#2f6fd6;--barra2:#8aa9d6}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0b1426;--card:#16243b;--text:#e5ecf7;--muted:#a8b8cf;--line:#2b3d59;--suave:#1b2c47;--acc:#7fb0ff;--pri:#9ec5ff;--ok:#6fd39c;--mal:#ff8f86;--barra:#7fb0ff;--barra2:#4a6a99}
+html[data-baja="1"]{--acc:#5d6b80;--barra:#7d8898;--barra2:#b5bdc8}
+html[data-baja="1"][data-theme="dark"]{--barra:#8995a6;--barra2:#4b5566}
+html[data-baja="1"] *,html[data-baja="1"] *::before,html[data-baja="1"] *::after{animation:none!important;transition:none!important;box-shadow:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#012059;color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 12px calc(16px + env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+html[data-baja="1"] header{background:#3d4a5e}
+header h1{font-size:1.05rem;margin:0;font-weight:650}
+header a,header button{color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 10px;font:inherit;font-size:.85rem;background:transparent;text-decoration:none;cursor:pointer}
+header .der{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header label{display:flex;gap:6px;align-items:center;font-size:.85rem;cursor:pointer;min-height:32px;padding:2px 4px}header label input{width:20px;height:20px}
+main{max-width:1000px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:1.05rem;margin:0 0 6px}h3{font-size:.95rem;margin:14px 0 6px}
+p.ayuda{color:var(--muted);margin:0 0 12px;font-size:.9rem}
+.fuente label{font-size:.95rem}.aviso-prueba{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff4d6;border:1px solid #e0b54b;color:#4d3800;font-size:.9rem}
+.aviso-prueba ul{margin:6px 0 0;padding-left:20px}html[data-theme="dark"] .aviso-prueba{background:#3a3115;border-color:#8a6d1f;color:#ffe7a8}
+.hallazgos{margin:0 0 12px;padding-left:20px}.hallazgos li{margin:3px 0}
+.vista-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.vista-tabs button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:.88rem;cursor:pointer;min-height:36px}
+.vista-tabs button[aria-selected="true"]{background:#012059;color:#fff;border-color:#012059}
+.mapa{overflow-x:auto}.mapa table{border-collapse:separate;border-spacing:3px;font-size:.85rem;min-width:100%}
+.mapa caption{text-align:left;color:var(--muted);font-size:.85rem;padding-bottom:4px}
+.mapa th{font-weight:600;text-align:left;padding:4px 6px;white-space:nowrap}.mapa thead th{text-align:center;font-size:.8rem}
+.mapa td{text-align:center;padding:6px 4px;border-radius:6px;min-width:64px;background:var(--suave)}
+.mapa td b{display:block;font-size:.95rem}.mapa td small{display:block;color:inherit;font-size:.75rem}
+.situaciones{margin:0;padding-left:22px}.situaciones li{margin:3px 0}
+.revision{margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:.88rem}.revision summary{cursor:pointer;font-weight:600}.revision ul{margin:8px 0 0;padding-left:20px}.revision li{margin:2px 0}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+nav.tabs button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}
+nav.tabs button[aria-selected="true"]{background:#012059;color:#fff;border-color:#012059}
+html[data-baja="1"] nav.tabs button[aria-selected="true"]{background:#3d4a5e;border-color:#3d4a5e}
+button.btn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 14px;font:inherit;font-size:.92rem;cursor:pointer;min-height:40px}
+button.btn.pri{background:#012059;color:#fff;border-color:#012059}
+html[data-baja="1"] button.btn.pri{background:#3d4a5e;border-color:#3d4a5e}
+button.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=datetime-local],select,textarea{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:9px 10px;font:inherit;width:100%;max-width:100%}
+textarea{min-height:70px;resize:vertical}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.campo{margin-bottom:14px}.campo>label,.campo>.etiqueta{display:block;font-weight:600;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;background:var(--card);min-height:38px;font-size:.92rem}
+.chip input:checked+span{background:var(--suave);border-color:var(--acc);font-weight:600}
+.chip input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.escala{display:flex;flex-wrap:wrap;gap:4px}
+.escala .chip span{min-width:40px;text-align:center;padding:7px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kpi{background:var(--suave);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:.85rem}
+.resumen{background:var(--suave);border-radius:10px;padding:12px 14px;line-height:1.6}
+.barras{display:grid;gap:8px}
+.barra{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto;gap:8px;align-items:center;font-size:.9rem}
+.barra .pista{background:var(--suave);border-radius:6px;height:14px;overflow:hidden}
+.barra .relleno{background:var(--barra);height:100%;border-radius:6px}
+.barra .val{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;font-size:.85rem}
+.vacio{color:var(--muted);padding:8px 0}
+.rec{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.rec .tipo{display:inline-block;background:var(--suave);border-radius:6px;padding:1px 8px;font-size:.8rem;color:var(--muted);margin-right:6px}
+.rec .razon{color:var(--muted);font-size:.85rem;margin-top:6px}
+.rec .cuerpo{white-space:pre-wrap;margin-top:6px}
+.plan{white-space:pre-wrap;background:var(--suave);border-radius:10px;padding:12px 14px}
+.tabla{width:100%;border-collapse:collapse;font-size:.9rem}
+.tabla th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:6px}
+.tabla td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+.envoltura{overflow-x:auto}
+.aviso{background:var(--suave);border-radius:10px;padding:12px;font-size:.92rem}
+.ok{color:var(--ok);font-weight:600}.err{color:var(--mal);font-weight:600}
+svg text{fill:var(--muted);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:560px){main{padding:10px}.card{padding:12px}.barra{grid-template-columns:minmax(80px,38%) 1fr auto}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+
+/* ── Celular y navegador del celular (v5.6.1): una sola fila de acciones, pestañas deslizables,
+   registros como tarjetas y escalas en cuadrícula para que nada se encime. ── */
+@media (max-width:600px){
+  main{padding:10px}
+  header{padding:calc(10px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 10px calc(12px + env(safe-area-inset-left,0px));gap:8px}
+  header h1{width:100%;font-size:1rem}
+  header .der{margin-left:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  header .der>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center;text-align:center}
+  header a,header button{min-height:38px;display:flex;align-items:center;padding:6px 8px;font-size:.82rem;margin:0}
+  header label{font-size:.82rem;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:4px 8px;min-height:38px;justify-content:center}
+  header label input{width:18px;height:18px}
+  nav.tabs{flex-wrap:nowrap;overflow-x:auto;position:sticky;top:0;z-index:5;background:var(--bg);margin:-10px -10px 10px;padding:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  nav.tabs::-webkit-scrollbar{display:none}
+  nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  nav.tabs.al-final{-webkit-mask-image:none;mask-image:none}
+  nav.tabs button{flex-shrink:0;white-space:nowrap;scroll-snap-align:start;font-size:.88rem;padding:8px 13px}
+  .card h2{font-size:1.02rem}
+  .kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:10px}.kpi b{font-size:1.3rem}
+  .escala{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  #rDespues{grid-template-columns:repeat(6,1fr)}
+  .escala .chip span{display:block;min-width:0;width:100%;min-height:42px;padding:10px 0}
+  #pSentidos .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  #pSentidos .chip span{display:block;text-align:center;padding:8px 2px;font-size:.8rem;min-height:40px}
+  .chips{gap:6px}.chip span{padding:7px 11px;font-size:.88rem}
+  .mapa{margin:0 -12px;padding:0 12px;-webkit-overflow-scrolling:touch}
+  .mapa td{min-width:56px}.mapa th{font-size:.8rem;padding:4px}
+  .fila .btn{flex:1 1 auto}
+  /* Mis registros: cada fila se vuelve una tarjeta con sus etiquetas */
+  .envoltura{overflow:visible}
+  .tabla,.tabla tbody,.tabla tr,.tabla td{display:block;width:100%}
+  .tabla thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tabla tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--card);display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+  .tabla td{border:0;padding:0;font-size:.9rem;overflow-wrap:anywhere}
+  .tabla td::before{display:block;color:var(--muted);font-size:.75rem;font-weight:600}
+  .tabla td:nth-child(1){grid-column:1/-1;font-weight:650}
+  .tabla td:nth-child(2)::before{content:"Lugar"}
+  .tabla td:nth-child(3)::before{content:"Detonantes"}
+  .tabla td:nth-child(4)::before{content:"Intensidad"}
+  .tabla td:nth-child(5){grid-column:1/-1}.tabla td:nth-child(5)::before{content:"Estrategia"}
+  .tabla td:nth-child(6){grid-column:1/-1}
+  .tabla td:nth-child(6) .fila{margin:4px 0 0;flex-wrap:nowrap}.tabla td:nth-child(6) .btn{flex:1}
+  .tabla td[colspan]{grid-column:1/-1}.tabla td[colspan]::before{content:none}
+  .tabla tr:has(td[colspan]){display:block;border:0;padding:0;background:transparent}
+}
+@media (max-width:360px){#pSentidos .chip span{font-size:.74rem}.escala{gap:4px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Mi espacio sensorial</h1>
+  <div class="der">
+    <label><input type="checkbox" id="bajaEstimulo"> Baja estimulación</label>
+    <a href="calma.html">Calma rápida</a>
+    <a href="index.html">Volver al chat</a>
+  </div>
+</header>
+<main>
+  <section class="card" id="vistaCargando"><p class="vacio">Cargando…</p></section>
+  <section class="card" id="vistaSinSesion" hidden>
+    <h2>Entra primero</h2>
+    <p class="ayuda">Tu perfil y tus registros se guardan en tu cuenta. Inicia sesión desde el chat y regresa aquí.</p>
+    <a class="btn pri" href="index.html" style="display:inline-block;text-decoration:none;padding:9px 14px">Ir a iniciar sesión</a>
+  </section>
+
+  <div id="vistaEspacio" hidden>
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button role="tab" aria-selected="true" data-tab="tabPatrones">Mis patrones</button>
+      <button role="tab" aria-selected="false" data-tab="tabRegistrar">Registrar</button>
+      <button role="tab" aria-selected="false" data-tab="tabHistorial">Mis registros</button>
+      <button role="tab" aria-selected="false" data-tab="tabPerfil">Perfil sensorial</button>
+      <button role="tab" aria-selected="false" data-tab="tabBiblioteca">Estrategias</button>
+    </nav>
+
+    <!-- Dashboard -->
+    <div id="tabPatrones">
+      <section class="card fuente">
+        <div class="fila" style="margin:0;align-items:center">
+          <label for="fuenteDatos"><b>Datos que estás viendo</b></label>
+          <select id="fuenteDatos" style="flex:1;min-width:220px"><option value="">Mis registros</option></select>
+        </div>
+        <div class="aviso-prueba" id="avisoPrueba" role="status" hidden></div>
+      </section>
+      <section class="card">
+        <div class="kpis">
+          <div class="kpi"><b id="kTotal">—</b><span>situaciones registradas</span></div>
+          <div class="kpi"><b id="kInt">—</b><span>intensidad promedio (1–10)</span></div>
+          <div class="kpi"><b id="kBaja">—</b><span>puntos que baja con estrategia</span></div>
+          <div class="kpi"><b id="kDet">—</b><span>detonante más frecuente</span></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Resumen</h2>
+        <p class="resumen" id="resumen"></p>
+        <div class="fila" id="filaIA" hidden style="margin:10px 0 0"><button class="btn" type="button" id="btnResumenIA">Escribir resumen con IA</button><span class="ayuda" id="msgIA" role="status" style="margin:0"></span></div>
+        <p class="resumen" id="resumenIA" hidden></p>
+        <p class="ayuda" id="notaIA" hidden style="margin-top:6px">Escrito con IA a partir de tus números (sin tus notas). Revísalo con criterio.</p>
+        <div class="fila" style="margin:10px 0 0"><button class="btn" type="button" id="btnCompartirResumen">Compartir resumen</button><span class="ayuda" id="msgCompartir" role="status" style="margin:0"></span></div>
+      </section>
+      <section class="card" id="vistaInicial">
+        <h2>Vista inicial: horario, lugar y estímulo</h2>
+        <p class="ayuda">Cuándo, dónde y con qué pasan las situaciones. Cada celda muestra cuántas veces pasó y la intensidad promedio (1–10); el color más fuerte indica más veces.</p>
+        <ul class="hallazgos" id="hallazgos"></ul>
+        <div class="vista-tabs" role="tablist" aria-label="Cruce a mostrar">
+          <button type="button" role="tab" aria-selected="true" data-cruce="horario_lugar" id="cruce-horario_lugar">Horario × lugar</button>
+          <button type="button" role="tab" aria-selected="false" data-cruce="horario_estimulo" id="cruce-horario_estimulo" tabindex="-1">Horario × estímulo</button>
+          <button type="button" role="tab" aria-selected="false" data-cruce="lugar_estimulo" id="cruce-lugar_estimulo" tabindex="-1">Lugar × estímulo</button>
+        </div>
+        <div class="mapa" id="mapaCruce" role="tabpanel" tabindex="0"></div>
+        <h3>Situaciones típicas (se repiten 2 veces o más)</h3>
+        <ol class="situaciones" id="situaciones"></ol>
+      </section>
+      <div class="grid2">
+        <section class="card"><h2>Detonantes frecuentes</h2><p class="ayuda">Cuántas veces aparece cada uno y su intensidad promedio.</p><div class="barras" id="gDetonantes"></div></section>
+        <section class="card"><h2>Por lugar</h2><p class="ayuda">Dónde pasan las situaciones.</p><div class="barras" id="gLugares"></div></section>
+        <section class="card"><h2>Por horario</h2><p class="ayuda">En qué momento del día.</p><div class="barras" id="gFranjas"></div></section>
+        <section class="card"><h2>Qué estrategia funciona</h2><p class="ayuda">Cuánto baja la intensidad en promedio (solo registros con «después»).</p><div class="barras" id="gEstrategias"></div></section>
+      </div>
+      <section class="card">
+        <h2>Tendencia de las últimas 8 semanas</h2>
+        <p class="ayuda">Columnas: registros por semana. Línea: intensidad promedio.</p>
+        <div id="gTendencia"></div>
+      </section>
+      <section class="card">
+        <h2>Recomendado para ti</h2>
+        <p class="ayuda">Se calcula con tu perfil, tus registros y lo que ha funcionado a otras personas. No sustituye la atención profesional.</p>
+        <div id="recs"></div>
+      </section>
+      <section class="card">
+        <h2>Generar un plan para una situación</h2>
+        <p class="ayuda">Elige qué te afecta y dónde. El plan combina las estrategias que más te convienen en antes, durante y después.</p>
+        <div class="campo"><span class="etiqueta">¿Qué te afecta?</span><div class="chips" id="planDet"></div></div>
+        <div class="campo"><label for="planLugar">¿Dónde?</label><select id="planLugar"></select></div>
+        <button class="btn pri" id="btnPlan" type="button">Generar plan</button>
+        <div class="plan" id="plan" hidden style="margin-top:12px"></div>
+      </section>
+    </div>
+
+    <!-- Registrar -->
+    <section class="card" id="tabRegistrar" hidden>
+      <h2 id="tituloRegistro">Registrar una situación</h2>
+      <p class="ayuda">Solo lugar e intensidad son obligatorios. Lo demás ayuda a encontrar patrones.</p>
+      <form id="formRegistro" novalidate>
+        <div class="grid2">
+          <div class="campo"><label for="rFecha">¿Cuándo pasó?</label><input type="datetime-local" id="rFecha"></div>
+          <div class="campo"><label for="rActividad">¿Qué estabas haciendo? (opcional)</label><input type="text" id="rActividad" maxlength="80" placeholder="Ej.: en clase, haciendo el súper"></div>
+        </div>
+        <div class="campo"><span class="etiqueta" id="lblLugar">¿Dónde?</span><div class="chips" id="rLugar" role="radiogroup" aria-labelledby="lblLugar"></div></div>
+        <div class="campo"><span class="etiqueta" id="lblDet">¿Qué te afectó? (puedes elegir varios)</span><div class="chips" id="rDetonantes" role="group" aria-labelledby="lblDet"></div></div>
+        <div class="grid2">
+          <div class="campo"><label for="rRuido">Ruido del lugar</label><select id="rRuido"><option value="">Sin dato</option><option value="0">Nada</option><option value="1">Poco</option><option value="2">Medio</option><option value="3">Bastante</option><option value="4">Mucho</option></select></div>
+          <div class="campo"><label for="rLuz">Iluminación</label><select id="rLuz"><option value="">Sin dato</option><option value="0">Muy tenue</option><option value="1">Tenue</option><option value="2">Normal</option><option value="3">Fuerte</option><option value="4">Muy fuerte</option></select></div>
+        </div>
+        <div class="campo"><span class="etiqueta" id="lblInt">¿Qué tan intenso fue? (1 poco · 10 lo máximo)</span><div class="escala" id="rIntensidad" role="radiogroup" aria-labelledby="lblInt"></div></div>
+        <div class="grid2">
+          <div class="campo"><label for="rEstrategia">¿Usaste alguna estrategia?</label><select id="rEstrategia"></select></div>
+          <div class="campo"><label for="rEstrTexto">¿Cuál, en tus palabras? (opcional)</label><input type="text" id="rEstrTexto" maxlength="200" placeholder="Ej.: me puse audífonos y salí al pasillo"></div>
+        </div>
+        <div class="campo"><span class="etiqueta" id="lblDesp">¿Cómo quedaste después? (opcional)</span><div class="escala" id="rDespues" role="radiogroup" aria-labelledby="lblDesp"></div></div>
+        <div class="campo"><label for="rNotas">Notas (opcional)</label><textarea id="rNotas" maxlength="500"></textarea></div>
+        <div class="fila"><button class="btn pri" type="submit" id="btnGuardar">Guardar registro</button><button class="btn" type="button" id="btnCancelarEd" hidden>Cancelar edición</button><span id="msgRegistro" role="status"></span></div>
+      </form>
+      <div id="trasGuardar" hidden>
+        <h3>Para la próxima vez en una situación así</h3>
+        <div id="recsRegistro"></div>
+      </div>
+    </section>
+
+    <!-- Historial de registros -->
+    <section class="card" id="tabHistorial" hidden>
+      <h2>Mis registros</h2>
+      <p class="ayuda">Los más recientes primero. Los que vienen del chat dicen «chat».</p>
+      <div class="envoltura"><table class="tabla"><thead><tr><th>Fecha</th><th>Lugar</th><th>Detonantes</th><th>Intensidad</th><th>Estrategia</th><th></th></tr></thead><tbody id="listaRegistros"></tbody></table></div>
+      <div class="fila" style="margin:12px 0 0"><button class="btn" type="button" id="btnExportar">Exportar mis registros (CSV)</button><span class="ayuda" id="msgExportar" role="status" style="margin:0"></span></div>
+      <p class="ayuda" style="margin-top:6px">Se abre en Excel o Google Sheets. Útil para llevarlo a tu terapeuta o médico. El archivo queda en tu celular o computadora; tú decides con quién compartirlo.</p>
+    </section>
+
+    <!-- Perfil sensorial -->
+    <section class="card" id="tabPerfil" hidden>
+      <h2>Perfil sensorial</h2>
+      <p class="ayuda">Qué tan sensible eres a cada tipo de estímulo. Es una guía para personalizar las sugerencias, no un diagnóstico.</p>
+      <form id="formPerfil">
+        <div id="pSentidos"></div>
+        <div class="campo"><span class="etiqueta">Detonantes que ya conoces</span><div class="chips" id="pDetonantes"></div></div>
+        <div class="campo"><span class="etiqueta">Lo que suele calmarte</span><div class="chips" id="pCalman"></div></div>
+        <div class="campo"><span class="etiqueta">Lo que prefieres evitar</span><div class="chips" id="pEvitar"></div></div>
+        <div class="campo"><label for="pNotas">Algo más que deba saber (opcional)</label><textarea id="pNotas" maxlength="500" placeholder="Ej.: los audífonos con cancelación me ayudan mucho"></textarea></div>
+        <div class="fila"><button class="btn pri" type="submit">Guardar perfil</button><span id="msgPerfil" role="status"></span></div>
+      </form>
+      <div class="campo" id="bloqueRecordatorio" style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px">
+        <span class="etiqueta">Recordatorio diario</span>
+        <p class="ayuda" style="margin:-4px 0 8px">Una notificación suave para registrar cómo te fue. Se programa en tu celular; no usa internet.</p>
+        <div class="fila" id="filaRecordatorio" hidden style="margin:0;align-items:center">
+          <label for="horaRecordatorio" class="sr-only">Hora</label><input type="time" id="horaRecordatorio" value="20:30" style="max-width:9em">
+          <button class="btn" type="button" id="btnRecordatorio">Activar</button>
+          <button class="btn" type="button" id="btnQuitarRecordatorio" hidden>Quitar</button>
+        </div>
+        <p class="ayuda" id="msgRecordatorio" role="status" style="margin:6px 0 0"></p>
+      </div>
+    </section>
+
+    <!-- Biblioteca -->
+    <section class="card" id="tabBiblioteca" hidden>
+      <h2>Biblioteca de estrategias</h2>
+      <p class="ayuda">Todas las estrategias que conoce el asistente. Filtra por tipo o tema, o busca una palabra.</p>
+      <details class="revision" id="bRevision" hidden><summary id="bRevisionTit"></summary><ul id="bRevisionLista"></ul>
+        <p class="ayuda" style="margin:6px 0 0">Ninguna estrategia sustituye la atención profesional. Si algo te parece confuso o no te sirvió, usa «Comentarios de la beta».</p></details>
+      <div class="grid2" style="margin-bottom:10px">
+        <div><label class="sr" for="bBuscar">Buscar</label><input type="text" id="bBuscar" placeholder="Buscar: audífonos, respirar, examen…"></div>
+        <div class="fila" style="margin:0"><label class="sr" for="bTipo">Tipo</label><select id="bTipo" style="flex:1"></select><label class="sr" for="bTema">Tema</label><select id="bTema" style="flex:1"></select></div>
+      </div>
+      <p class="ayuda" id="bCuenta"></p>
+      <div id="biblioteca"></div>
+      <div class="fila"><button class="btn" type="button" id="bMas" hidden>Ver más</button></div>
+    </section>
+  </div>
+</main>
+<script src="js/movil.js"></script>
+<script type="module" src="js/neurocalma-firebase.js"></script>
+<script type="module" src="js/mi-espacio.js"></script>
+<script type="module">import { montarComentarios } from './js/comentarios.js'; montarComentarios(document.querySelector('header .der'), { pagina: 'mi-espacio' });</script>
+<script>
+(function(){var n=document.querySelector('nav.tabs');if(!n)return;var f=function(){n.classList.toggle('al-final',n.scrollLeft+n.clientWidth>=n.scrollWidth-4);};n.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setTimeout(f,300);
+n.addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});});})();
+</script>
+</body>
+</html>
